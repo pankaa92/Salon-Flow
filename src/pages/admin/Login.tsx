@@ -6,10 +6,11 @@ import { useSalon } from '../../context/SalonContext';
 import { SalonLogo } from '../../components/common/SalonLogo';
 
 export const AdminLogin: React.FC = () => {
-  const { user, isAdmin, authError, signInWithGoogle, signOut } = useAuth();
+  const { user, isAdmin, authError, signInWithGoogle, signOut, refreshAccess } = useAuth();
   const { settings } = useSalon();
   const { navigate } = useRouter();
   const [signingIn, setSigningIn] = useState(false);
+  const [checking, setChecking] = useState(false);
 
   const handleSignIn = async () => {
     setSigningIn(true);
@@ -19,6 +20,15 @@ export const AdminLogin: React.FC = () => {
       // handled in AuthContext
     } finally {
       setSigningIn(false);
+    }
+  };
+
+  const handleRecheck = async () => {
+    setChecking(true);
+    try {
+      await refreshAccess();
+    } finally {
+      setChecking(false);
     }
   };
 
@@ -66,15 +76,25 @@ export const AdminLogin: React.FC = () => {
               Access Not Authorized
             </div>
             <p className="text-[#D4CBC3] leading-relaxed">
-              Signed in as <strong className="text-white">{user.email}</strong>, which does not currently have owner or staff permissions for {settings.salonName}.
+              Signed in as <strong className="text-white">{user.email}</strong>, which does not currently have owner or staff permissions for {settings.salonName}. Ask the salon owner to grant access to this Google email in Settings.
             </p>
-            <button
-              type="button"
-              onClick={() => signOut()}
-              className="mt-1 px-4 py-2 rounded-sm bg-[#090909] hover:border-[#B7A18D] border border-[#B7A18D]/30 text-[#F4F1EE] text-xs font-medium transition-colors cursor-pointer"
-            >
-              Sign Out &amp; Switch Account
-            </button>
+            <div className="pt-1 flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={checking}
+                onClick={handleRecheck}
+                className="px-4 py-2 rounded-sm admin-btn-primary text-xs font-medium disabled:opacity-50 cursor-pointer"
+              >
+                {checking ? 'Checking...' : 'Recheck Access'}
+              </button>
+              <button
+                type="button"
+                onClick={() => signOut()}
+                className="px-4 py-2 rounded-sm bg-[#090909] hover:border-[#B7A18D] border border-[#B7A18D]/30 text-[#F4F1EE] text-xs font-medium transition-colors cursor-pointer"
+              >
+                Sign Out &amp; Switch Account
+              </button>
+            </div>
           </div>
         )}
 

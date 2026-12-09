@@ -549,7 +549,11 @@ export const AdminPortal: React.FC = () => {
           )}
 
           {activeTab === 'settings' && (
-            <SettingsTab profiles={adminData.profiles} onReload={adminData.reload} />
+            <SettingsTab
+              profiles={adminData.profiles}
+              invites={adminData.invites}
+              onReload={adminData.reload}
+            />
           )}
         </main>
       </div>

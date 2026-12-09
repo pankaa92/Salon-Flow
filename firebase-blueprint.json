@@ -288,9 +288,24 @@
         "email": { "type": "string", "minLength": 3, "maxLength": 120 },
         "role": { "type": "string", "enum": ["owner", "staff"] },
         "isActive": { "type": "boolean" },
+        "inviteId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
         "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["uid", "fullName", "email", "role", "isActive", "createdAt"]
+    },
+    "AccessInvite": {
+      "title": "AccessInvite",
+      "description": "Owner-issued email invite enabling zero-UID first-login onboarding into /profiles/{uid}.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "staff"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "fullName", "role", "isActive", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
@@ -357,6 +372,10 @@
     "/profiles/{uid}": {
       "schema": { "$ref": "#/entities/Profile" },
       "description": "Owner and staff RBAC profiles."
+    },
+    "/access_invites/{inviteId}": {
+      "schema": { "$ref": "#/entities/AccessInvite" },
+      "description": "Owner-managed email invites keyed by SHA-256 hex digest of lowercased email."
     }
   }
 }

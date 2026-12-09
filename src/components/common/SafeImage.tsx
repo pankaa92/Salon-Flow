@@ -23,10 +23,10 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       <div
         role="img"
         aria-label={alt}
-        className={`flex flex-col items-center justify-center bg-[#0E1118] text-[#9CA7BA] p-6 text-center ${className}`}
+        className={`flex flex-col items-center justify-center bg-[#0D0E17] text-[#A1A6C2] p-6 text-center ${className}`}
       >
-        <Scissors className="w-5 h-5 text-[#AEBBD0] mb-2 opacity-85" aria-hidden="true" />
-        <span className="font-serif text-lg text-[#F1F4F9] leading-snug">
+        <Scissors className="w-5 h-5 text-[#00E5FF] mb-2 opacity-90" aria-hidden="true" />
+        <span className="font-serif text-lg text-[#F5F6FA] leading-snug">
           {fallbackTitle || alt}
         </span>
       </div>

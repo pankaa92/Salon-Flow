@@ -261,5 +261,17 @@ export interface UserProfile {
   email: string;
   role: 'owner' | 'staff';
   isActive: boolean;
+  inviteId?: string;
   createdAt?: unknown;
 }
+
+export interface AccessInvite {
+  id: string;
+  email: string;
+  fullName: string;
+  role: 'owner' | 'staff';
+  isActive: boolean;
+  createdAt?: unknown;
+  updatedAt?: unknown;
+}
+

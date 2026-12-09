@@ -12,11 +12,14 @@ import { Mail, Plus, ShieldCheck, Trash2 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { useSalon } from '../../context/SalonContext';
 import {
+  deleteAccessInviteAdmin,
   deleteProfileAdmin,
+  saveAccessInviteAdmin,
   saveProfileAdmin,
   saveSalonSettings,
 } from '../../services/salonService';
 import {
+  AccessInvite,
   Appointment,
   DayKey,
   NotificationLog,
@@ -270,6 +273,7 @@ export const ReportsTab: React.FC<ReportsTabProps> = ({
 
 interface SettingsTabProps {
   profiles: UserProfile[];
+  invites: AccessInvite[];
   onReload: () => Promise<void>;
 }
 
@@ -283,7 +287,7 @@ const WEEK_DAYS: { key: DayKey; label: string }[] = [
   { key: 'sun', label: 'Sunday' },
 ];
 
-export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) => {
+export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, invites, onReload }) => {
   const { isOwner, user } = useAuth();
   const { settings, refreshCatalog } = useSalon();
   const [draft, setDraft] = useState<SalonSettings>(settings);
@@ -291,7 +295,6 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
   const [savedMsg, setSavedMsg] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const [newUid, setNewUid] = useState('');
   const [newName, setNewName] = useState('');
   const [newEmail, setNewEmail] = useState('');
   const [newRole, setNewRole] = useState<'staff' | 'owner'>('staff');
@@ -318,28 +321,44 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
 
   const handleAddOperator = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!newUid.trim() || !newName.trim() || !newEmail.trim()) return;
+    const normalizedEmail = newEmail.trim().toLowerCase();
+    if (!newName.trim() || !normalizedEmail) return;
     setSaving(true);
     setError(null);
     setSavedMsg(null);
     try {
-      await saveProfileAdmin(
-        {
-          uid: newUid.trim(),
+      const existingProfile = profiles.find(
+        (p) => p.email.trim().toLowerCase() === normalizedEmail
+      );
+      if (existingProfile) {
+        await saveProfileAdmin(
+          {
+            uid: existingProfile.uid,
+            fullName: newName.trim(),
+            email: normalizedEmail,
+            role: newRole,
+            isActive: true,
+            inviteId: existingProfile.inviteId,
+          },
+          false
+        );
+        setSavedMsg(`Updated portal access for ${normalizedEmail}.`);
+      } else {
+        await saveAccessInviteAdmin({
+          email: normalizedEmail,
           fullName: newName.trim(),
-          email: newEmail.trim(),
           role: newRole,
           isActive: true,
-        },
-        true
-      );
-      setNewUid('');
+        });
+        setSavedMsg(
+          `Access granted for ${normalizedEmail}. They can now open /admin and click "Sign in with Google".`
+        );
+      }
       setNewName('');
       setNewEmail('');
       await onReload();
-      setSavedMsg('Operator portal access saved.');
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Unable to add team operator.');
+      setError(err instanceof Error ? err.message : 'Unable to grant team access.');
     } finally {
       setSaving(false);
     }
@@ -357,6 +376,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
           email: prof.email,
           role: prof.role,
           isActive: !prof.isActive,
+          inviteId: prof.inviteId,
         },
         false
       );
@@ -368,6 +388,31 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
       setSaving(false);
     }
   };
+
+  const toggleInviteActive = async (inv: AccessInvite) => {
+    setSaving(true);
+    setError(null);
+    setSavedMsg(null);
+    try {
+      await saveAccessInviteAdmin({
+        email: inv.email,
+        fullName: inv.fullName,
+        role: inv.role,
+        isActive: !inv.isActive,
+      });
+      await onReload();
+      setSavedMsg(`Updated invite status for ${inv.email}.`);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Unable to update invite status.');
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const profileEmails = new Set(profiles.map((p) => p.email.trim().toLowerCase()));
+  const pendingInvites = invites.filter(
+    (inv) => !profileEmails.has(inv.email.trim().toLowerCase())
+  );
 
   return (
     <div className="space-y-8">
@@ -646,7 +691,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
         </div>
       </form>
 
-      {/* Owner-Only RBAC Profiles */}
+      {/* Owner-Only RBAC Profiles & Email Invites */}
       {isOwner && (
         <div className="admin-card rounded-sm p-6 space-y-5">
           <div className="flex items-center gap-2.5">
@@ -656,31 +701,21 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
                 Admin &amp; Staff Portal Access
               </h3>
               <p className="text-xs text-[#A39B95]">
-                Grant or revoke authenticated Firebase UID access for receptionists and salon managers.
+                Grant portal access using a team member&apos;s Google email. Their account activates automatically when they sign in at /admin.
               </p>
             </div>
           </div>
 
           <form
             onSubmit={handleAddOperator}
-            className="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end"
+            className="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end"
           >
-            <div>
-              <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Firebase User UID *</label>
-              <input
-                type="text"
-                required
-                value={newUid}
-                onChange={(e) => setNewUid(e.target.value)}
-                placeholder="Auth UID"
-                className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
-              />
-            </div>
             <div>
               <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Full Name *</label>
               <input
                 type="text"
                 required
+                placeholder="e.g. Ananya Rao"
                 value={newName}
                 onChange={(e) => setNewName(e.target.value)}
                 className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
@@ -691,6 +726,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
               <input
                 type="email"
                 required
+                placeholder="team@gmail.com"
                 value={newEmail}
                 onChange={(e) => setNewEmail(e.target.value)}
                 className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
@@ -725,12 +761,15 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
               >
                 <div>
                   <p className="font-medium text-white">
-                    {prof.fullName}{' '}
-                    <span className="text-[#B7A18D] font-semibold uppercase ml-1">{prof.role}</span>
+                    {prof.fullName}
+                    <span className="text-[#B7A18D] font-semibold uppercase ml-2">
+                      {prof.role}
+                    </span>
+                    <span className="text-[#87807A] font-normal ml-2">
+                      · {prof.isActive ? 'Active' : 'Disabled'}
+                    </span>
                   </p>
-                  <p className="text-[#A39B95]">
-                    {prof.email} · <span className="font-mono">{prof.uid}</span>
-                  </p>
+                  <p className="text-[#A39B95]">{prof.email}</p>
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -749,7 +788,7 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
                         setSaving(true);
                         setError(null);
                         try {
-                          await deleteProfileAdmin(prof.uid);
+                          await deleteProfileAdmin(prof.uid, prof.email);
                           await onReload();
                         } catch (err) {
                           setError(
@@ -765,6 +804,58 @@ export const SettingsTab: React.FC<SettingsTabProps> = ({ profiles, onReload }) 
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   )}
+                </div>
+              </div>
+            ))}
+
+            {pendingInvites.map((inv) => (
+              <div
+                key={inv.id}
+                className="py-3 flex flex-wrap items-center justify-between gap-3 text-xs"
+              >
+                <div>
+                  <p className="font-medium text-white">
+                    {inv.fullName}
+                    <span className="text-[#B7A18D] font-semibold uppercase ml-2">
+                      {inv.role}
+                    </span>
+                    <span className="text-[#87807A] font-normal ml-2">
+                      · {inv.isActive ? 'Invited (awaiting Google sign-in)' : 'Invite paused'}
+                    </span>
+                  </p>
+                  <p className="text-[#A39B95]">{inv.email}</p>
+                </div>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => toggleInviteActive(inv)}
+                    className="px-3 py-1.5 rounded-sm bg-[#111113] border border-[#B7A18D]/25 hover:border-[#B7A18D] text-[#E5DFDA] disabled:opacity-40 cursor-pointer"
+                  >
+                    {inv.isActive ? 'Pause' : 'Resume'}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={async () => {
+                      setSaving(true);
+                      setError(null);
+                      try {
+                        await deleteAccessInviteAdmin(inv.id);
+                        await onReload();
+                      } catch (err) {
+                        setError(
+                          err instanceof Error ? err.message : 'Unable to revoke invite.'
+                        );
+                      } finally {
+                        setSaving(false);
+                      }
+                    }}
+                    className="p-1.5 rounded-sm bg-[#713B4C]/18 border border-[#713B4C]/55 text-[#E9BCCB] cursor-pointer"
+                    aria-label={`Revoke invite for ${inv.email}`}
+                  >
+                    <Trash2 className="w-3.5 h-3.5" />
+                  </button>
                 </div>
               </div>
             ))}

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import {
+  fetchAccessInvites,
   fetchAllAppointments,
   fetchAllCustomers,
   fetchAllPayments,
@@ -10,6 +11,7 @@ import {
   syncCustomersFromAppointments,
 } from '../../services/salonService';
 import {
+  AccessInvite,
   Appointment,
   AppointmentEvent,
   CustomerRecord,
@@ -27,6 +29,7 @@ export function useAdminData(enabled: boolean) {
   const [leaves, setLeaves] = useState<StaffLeave[]>([]);
   const [notifications, setNotifications] = useState<NotificationLog[]>([]);
   const [profiles, setProfiles] = useState<UserProfile[]>([]);
+  const [invites, setInvites] = useState<AccessInvite[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -35,7 +38,7 @@ export function useAdminData(enabled: boolean) {
     setLoading(true);
     setError(null);
     try {
-      const [apts, evts, custs, pays, lvs, notifs, profs] = await Promise.all([
+      const [apts, evts, custs, pays, lvs, notifs, profs, invs] = await Promise.all([
         fetchAllAppointments(),
         fetchAppointmentEvents(),
         fetchAllCustomers(),
@@ -43,6 +46,7 @@ export function useAdminData(enabled: boolean) {
         fetchAllStaffLeaves(),
         fetchNotifications(),
         fetchProfiles(),
+        fetchAccessInvites(),
       ]);
       setAppointments(apts);
       setEvents(evts);
@@ -51,6 +55,7 @@ export function useAdminData(enabled: boolean) {
       setLeaves(lvs);
       setNotifications(notifs);
       setProfiles(profs);
+      setInvites(invs);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to load admin records.');
     } finally {
@@ -76,6 +81,7 @@ export function useAdminData(enabled: boolean) {
     leaves,
     notifications,
     profiles,
+    invites,
     loading,
     error,
     reload: loadAll,

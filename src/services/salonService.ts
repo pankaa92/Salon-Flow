@@ -25,6 +25,7 @@ import {
 } from '../data/defaultSalonData';
 import { db, handleFirestoreError, OperationType } from '../lib/firebase';
 import {
+  AccessInvite,
   Appointment,
   AppointmentEvent,
   AppointmentServiceSnapshot,
@@ -1154,6 +1155,71 @@ export async function deleteTestimonialAdmin(id: string): Promise<void> {
   }
 }
 
+export async function emailToInviteId(email: string): Promise<string> {
+  const normalized = email.trim().toLowerCase();
+  const data = new TextEncoder().encode(normalized);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  return Array.from(new Uint8Array(hashBuffer))
+    .map((b) => b.toString(16).padStart(2, '0'))
+    .join('');
+}
+
+export async function fetchAccessInvites(): Promise<AccessInvite[]> {
+  try {
+    const q = query(collection(db, 'access_invites'), limit(50));
+    const snap = await getDocs(q);
+    return snap.docs.map((d) => ({
+      id: d.id,
+      ...(d.data() as Omit<AccessInvite, 'id'>),
+    }));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.LIST, 'access_invites');
+  }
+}
+
+export async function saveAccessInviteAdmin(input: {
+  email: string;
+  fullName: string;
+  role: 'owner' | 'staff';
+  isActive: boolean;
+}): Promise<string> {
+  const normalizedEmail = input.email.trim().toLowerCase();
+  const inviteId = await emailToInviteId(normalizedEmail);
+  try {
+    const ref = doc(db, 'access_invites', inviteId);
+    const existingSnap = await getDoc(ref);
+    if (!existingSnap.exists()) {
+      await setDoc(ref, {
+        email: normalizedEmail,
+        fullName: input.fullName.trim(),
+        role: input.role,
+        isActive: input.isActive,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    } else {
+      await updateDoc(ref, {
+        email: normalizedEmail,
+        fullName: input.fullName.trim(),
+        role: input.role,
+        isActive: input.isActive,
+        updatedAt: serverTimestamp(),
+      });
+    }
+    return inviteId;
+  } catch (error) {
+    handleFirestoreError(error, OperationType.WRITE, `access_invites/${inviteId}`);
+  }
+}
+
+export async function deleteAccessInviteAdmin(inviteId: string): Promise<void> {
+  try {
+    await deleteDoc(doc(db, 'access_invites', inviteId));
+  } catch (error) {
+    handleFirestoreError(error, OperationType.DELETE, `access_invites/${inviteId}`);
+  }
+}
+
 export async function saveProfileAdmin(
   profile: Omit<UserProfile, 'createdAt'>,
   _isNew: boolean
@@ -1161,33 +1227,55 @@ export async function saveProfileAdmin(
   try {
     const profileRef = doc(db, 'profiles', profile.uid);
     const existingSnap = await getDoc(profileRef);
+    const payload: Record<string, unknown> = {
+      uid: profile.uid,
+      fullName: profile.fullName.trim(),
+      email: profile.email.trim(),
+      role: profile.role,
+      isActive: profile.isActive,
+    };
+    if (profile.inviteId) {
+      payload.inviteId = profile.inviteId;
+    }
     if (!existingSnap.exists()) {
       await setDoc(profileRef, {
-        uid: profile.uid,
-        fullName: profile.fullName.trim(),
-        email: profile.email.trim(),
-        role: profile.role,
-        isActive: profile.isActive,
+        ...payload,
         createdAt: serverTimestamp(),
       });
     } else {
-      await updateDoc(profileRef, {
-        uid: profile.uid,
-        fullName: profile.fullName.trim(),
-        email: profile.email.trim(),
-        role: profile.role,
-        isActive: profile.isActive,
-      });
+      await updateDoc(profileRef, payload);
+    }
+    if (profile.email.trim()) {
+      const inviteId = await emailToInviteId(profile.email);
+      const inviteRef = doc(db, 'access_invites', inviteId);
+      const inviteSnap = await getDoc(inviteRef);
+      if (inviteSnap.exists()) {
+        await updateDoc(inviteRef, {
+          role: profile.role,
+          fullName: profile.fullName.trim(),
+          isActive: profile.isActive,
+          updatedAt: serverTimestamp(),
+        });
+      }
     }
   } catch (error) {
     handleFirestoreError(error, OperationType.WRITE, `profiles/${profile.uid}`);
   }
 }
 
-export async function deleteProfileAdmin(uid: string): Promise<void> {
+export async function deleteProfileAdmin(uid: string, email?: string): Promise<void> {
   try {
     await deleteDoc(doc(db, 'profiles', uid));
+    if (email && email.trim()) {
+      const inviteId = await emailToInviteId(email);
+      const inviteRef = doc(db, 'access_invites', inviteId);
+      const inviteSnap = await getDoc(inviteRef);
+      if (inviteSnap.exists()) {
+        await deleteDoc(inviteRef);
+      }
+    }
   } catch (error) {
     handleFirestoreError(error, OperationType.DELETE, `profiles/${uid}`);
   }
 }
+

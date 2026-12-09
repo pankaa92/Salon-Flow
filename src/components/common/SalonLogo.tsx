@@ -22,15 +22,17 @@ export const SalonLogoMark: React.FC<SalonLogoMarkProps> = ({
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
 
-  const strokePrimary = tone === 'atelier' ? '#B7A18D' : '#D8E0EB';
-  const strokeSecondary = tone === 'atelier' ? '#713B4C' : '#AEBBD0';
-  const frameBg = tone === 'atelier' ? '#171719' : '#0E131F';
+  const strokePrimary = tone === 'atelier' ? '#B7A18D' : '#00E5FF';
+  const strokeSecondary = tone === 'atelier' ? '#713B4C' : '#A78BFA';
+  const frameBg = tone === 'atelier' ? '#171719' : '#0D0E17';
 
   if (logoUrl && logoUrl.trim() && !imgFailed) {
     return (
       <span
         style={{ width: size, height: size }}
-        className={`inline-flex items-center justify-center shrink-0 overflow-hidden border border-[#AEBBD0]/30 bg-[#0E131F] ${className}`}
+        className={`inline-flex items-center justify-center shrink-0 overflow-hidden border ${
+          tone === 'atelier' ? 'border-[#B7A18D]/30 bg-[#171719]' : 'border-[#00E5FF]/35 bg-[#0D0E17]'
+        } ${className}`}
       >
         <img
           src={logoUrl.trim()}

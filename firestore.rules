@@ -348,12 +348,37 @@ service cloud.firestore {
 
     function isValidProfile(data, uid) {
       return data.keys().hasAll(['uid', 'fullName', 'email', 'role', 'isActive', 'createdAt'])
-        && data.keys().hasOnly(['uid', 'fullName', 'email', 'role', 'isActive', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'fullName', 'email', 'role', 'isActive', 'inviteId', 'createdAt'])
         && data.uid == uid
         && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
         && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
         && data.role in ['owner', 'staff']
-        && data.isActive is bool;
+        && data.isActive is bool
+        && (!('inviteId' in data) || isValidId(data.inviteId));
+    }
+
+    function isValidAccessInvite(data) {
+      return data.keys().hasAll(['email', 'fullName', 'role', 'isActive', 'createdAt', 'updatedAt'])
+        && data.keys().hasOnly(['email', 'fullName', 'role', 'isActive', 'createdAt', 'updatedAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 120
+        && data.email == data.email.lower()
+        && data.fullName is string && data.fullName.size() >= 1 && data.fullName.size() <= 120
+        && data.role in ['owner', 'staff']
+        && data.isActive is bool
+        && data.updatedAt == request.time;
+    }
+
+    function isValidInviteClaim(uid) {
+      return isVerifiedUser()
+        && request.auth.uid == uid
+        && 'inviteId' in incoming()
+        && isValidId(incoming().inviteId)
+        && exists(/databases/$(database)/documents/access_invites/$(incoming().inviteId))
+        && get(/databases/$(database)/documents/access_invites/$(incoming().inviteId)).data.isActive == true
+        && get(/databases/$(database)/documents/access_invites/$(incoming().inviteId)).data.email == request.auth.token.email.lower()
+        && incoming().email.lower() == get(/databases/$(database)/documents/access_invites/$(incoming().inviteId)).data.email
+        && incoming().role == get(/databases/$(database)/documents/access_invites/$(incoming().inviteId)).data.role
+        && incoming().isActive == true;
     }
 
     // --- Collection Rules ---
@@ -490,9 +515,21 @@ service cloud.firestore {
       allow create: if isValidId(uid) && isValidProfile(incoming(), uid) && incoming().createdAt == request.time && (
         isOwner()
         || (isBootstrappedOwner() && request.auth.uid == uid && incoming().role == 'owner' && incoming().isActive == true)
+        || isValidInviteClaim(uid)
       );
       allow update: if isValidId(uid) && isOwner() && isValidProfile(incoming(), uid) && incoming().createdAt == existing().createdAt;
       allow delete: if isValidId(uid) && isOwner() && request.auth.uid != uid;
+    }
+
+    match /access_invites/{inviteId} {
+      allow get: if isValidId(inviteId) && isVerifiedUser() && (
+        isAdmin()
+        || (resource != null && existing().isActive == true && existing().email == request.auth.token.email.lower())
+      );
+      allow list: if isAdmin();
+      allow create: if isValidId(inviteId) && isOwner() && isValidAccessInvite(incoming()) && incoming().createdAt == request.time;
+      allow update: if isValidId(inviteId) && isOwner() && isValidAccessInvite(incoming()) && incoming().createdAt == existing().createdAt;
+      allow delete: if isValidId(inviteId) && isOwner();
     }
   }
 }
