@@ -1,0 +1,97 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-obsidian: #07080D;
+  --color-onyx: #0E1118;
+  --color-midnight: #121B2E;
+  --color-platinum: #D8E0EB;
+  --color-silver: #AEBBD0;
+  --color-ivory: #F1F4F9;
+  --color-slate-muted: #768296;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #07080D;
+    color: #F1F4F9;
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+
+  button, a, input, select, textarea {
+    outline-color: #AEBBD0;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.admin-portal {
+  font-family: var(--font-sans);
+  background-color: #090909;
+  color: #F4F1EE;
+  color-scheme: dark;
+}
+
+.admin-portal h1 {
+  font-family: var(--font-serif);
+}
+
+.admin-portal h2,
+.admin-portal h3,
+.admin-portal h4 {
+  font-family: var(--font-sans);
+}
+
+.admin-portal button,
+.admin-portal a,
+.admin-portal input,
+.admin-portal select,
+.admin-portal textarea {
+  outline-color: #B7A18D;
+}
+
+.admin-noir-bg {
+  background-color: #090909;
+}
+
+.admin-card {
+  background-color: #171719;
+  border: 1px solid rgba(183, 161, 141, 0.16);
+}
+
+.admin-active-nav {
+  background-color: #713B4C;
+  border: 1px solid rgba(183, 161, 141, 0.28);
+  color: #FFFFFF;
+}
+
+.admin-btn-primary {
+  background-color: #713B4C;
+  border: 1px solid rgba(183, 161, 141, 0.28);
+  color: #FFFFFF;
+  transition: background-color 180ms ease, border-color 180ms ease;
+}
+
+.admin-btn-primary:hover:not(:disabled) {
+  background-color: #84465A;
+  border-color: rgba(183, 161, 141, 0.5);
+}

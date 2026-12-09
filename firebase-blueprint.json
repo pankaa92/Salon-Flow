@@ -1,0 +1,362 @@
+{
+  "entities": {
+    "SalonSettings": {
+      "title": "SalonSettings",
+      "description": "Global salon branding, website copy, location, opening hours, and booking configuration.",
+      "type": "object",
+      "properties": {
+        "salonName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "tagline": { "type": "string", "maxLength": 200 },
+        "heroHeadline": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "heroDescription": { "type": "string", "maxLength": 400 },
+        "heroImageUrl": { "type": "string", "maxLength": 500 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "aboutTitle": { "type": "string", "maxLength": 160 },
+        "aboutDescription": { "type": "string", "maxLength": 2000 },
+        "phone": { "type": "string", "maxLength": 30 },
+        "whatsapp": { "type": "string", "maxLength": 30 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "postalCode": { "type": "string", "maxLength": 20 },
+        "latitude": { "type": "number" },
+        "longitude": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 10 },
+        "timezone": { "type": "string", "maxLength": 60 },
+        "slotIntervalMinutes": { "type": "number" },
+        "bufferMinutes": { "type": "number" },
+        "minNoticeMinutes": { "type": "number" },
+        "maxAdvanceDays": { "type": "number" },
+        "cancellationPolicy": { "type": "string", "maxLength": 600 },
+        "reschedulingPolicy": { "type": "string", "maxLength": 600 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "footerNote": { "type": "string", "maxLength": 300 },
+        "openingHours": { "type": "object" },
+        "whyChooseUs": { "type": "array" },
+        "notificationPrefs": { "type": "object" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["salonName", "heroHeadline", "currency", "timezone", "slotIntervalMinutes", "bufferMinutes", "minNoticeMinutes", "maxAdvanceDays", "updatedAt"]
+    },
+    "ServiceCategory": {
+      "title": "ServiceCategory",
+      "description": "Category grouping for salon services.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "displayOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "displayOrder", "isActive", "updatedAt"]
+    },
+    "Service": {
+      "title": "Service",
+      "description": "Individual bookable salon service with price and duration.",
+      "type": "object",
+      "properties": {
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "price": { "type": "number" },
+        "discountedPrice": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "isActive": { "type": "boolean" },
+        "popular": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["categoryId", "categoryName", "name", "price", "durationMinutes", "isActive", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "StaffMember": {
+      "title": "StaffMember",
+      "description": "Salon stylist or specialist profile, assigned services, and weekly working schedule.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "designation": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "biography": { "type": "string", "maxLength": 800 },
+        "experience": { "type": "string", "maxLength": 60 },
+        "profileImageUrl": { "type": "string", "maxLength": 500 },
+        "specialisations": { "type": "array" },
+        "serviceIds": { "type": "array" },
+        "schedule": { "type": "object" },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "designation", "specialisations", "serviceIds", "schedule", "isActive", "displayOrder", "createdAt", "updatedAt"]
+    },
+    "StaffLeave": {
+      "title": "StaffLeave",
+      "description": "Admin-managed holiday or leave records for staff members.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "staffName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "endDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "reason": { "type": "string", "maxLength": 300 },
+        "status": { "type": "string", "enum": ["approved", "pending", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "staffName", "startDate", "endDate", "status", "createdAt"]
+    },
+    "StaffBlock": {
+      "title": "StaffBlock",
+      "description": "Publicly readable non-PII date availability block derived from approved staff leaves.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "startDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "endDate": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "isActive": { "type": "boolean" }
+      },
+      "required": ["staffId", "startDate", "endDate", "isActive"]
+    },
+    "SlotLock": {
+      "title": "SlotLock",
+      "description": "Atomic non-PII time block reservation guaranteeing non-overlapping stylist schedules.",
+      "type": "object",
+      "properties": {
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "dateStr": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "startMinutes": { "type": "number" },
+        "endMinutes": { "type": "number" },
+        "appointmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["staffId", "dateStr", "startMinutes", "endMinutes", "appointmentId", "createdAt"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "Customer appointment record with service snapshots and status.",
+      "type": "object",
+      "properties": {
+        "bookingReference": { "type": "string", "minLength": 4, "maxLength": 40 },
+        "customerId": { "type": "string", "maxLength": 128 },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "customerPhone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "customerEmail": { "type": "string", "maxLength": 120 },
+        "staffId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "staffName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "dateStr": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "startMinutes": { "type": "number" },
+        "endMinutes": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed", "cancelled", "no_show"] },
+        "totalAmount": { "type": "number" },
+        "paidAmount": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["unpaid", "partially_paid", "paid", "refunded"] },
+        "specialRequests": { "type": "string", "maxLength": 500 },
+        "items": { "type": "array" },
+        "source": { "type": "string", "enum": ["online", "walk_in"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["bookingReference", "customerName", "customerPhone", "staffId", "staffName", "dateStr", "startMinutes", "endMinutes", "status", "totalAmount", "paidAmount", "paymentStatus", "items", "source", "createdAt", "updatedAt"]
+    },
+    "AppointmentEvent": {
+      "title": "AppointmentEvent",
+      "description": "Audit log entry for appointment lifecycle actions.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingReference": { "type": "string", "maxLength": 40 },
+        "actorEmail": { "type": "string", "maxLength": 120 },
+        "eventType": { "type": "string", "maxLength": 60 },
+        "summary": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appointmentId", "actorEmail", "eventType", "summary", "createdAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Private salon customer directory record with spend and notes.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "minLength": 7, "maxLength": 24 },
+        "normalizedPhone": { "type": "string", "minLength": 7, "maxLength": 20 },
+        "email": { "type": "string", "maxLength": 120 },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "marketingConsent": { "type": "boolean" },
+        "totalAppointments": { "type": "number" },
+        "totalSpent": { "type": "number" },
+        "lastAppointmentDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["fullName", "phone", "normalizedPhone", "totalAppointments", "totalSpent", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Payment and refund ledger entry linked to an appointment.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "bookingReference": { "type": "string", "minLength": 1, "maxLength": 40 },
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "amount": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["cash", "upi", "card", "online", "other"] },
+        "paymentStatus": { "type": "string", "enum": ["paid", "refunded"] },
+        "transactionReference": { "type": "string", "maxLength": 100 },
+        "notes": { "type": "string", "maxLength": 300 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appointmentId", "bookingReference", "customerName", "amount", "paymentMethod", "paymentStatus", "createdAt"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Promotional offer or salon package.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "discountType": { "type": "string", "enum": ["percentage", "fixed"] },
+        "discountValue": { "type": "number" },
+        "startDate": { "type": "string", "maxLength": 20 },
+        "endDate": { "type": "string", "maxLength": 20 },
+        "terms": { "type": "string", "maxLength": 600 },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "discountType", "discountValue", "isActive", "displayOrder", "updatedAt"]
+    },
+    "GalleryItem": {
+      "title": "GalleryItem",
+      "description": "Published salon gallery photograph with category and caption.",
+      "type": "object",
+      "properties": {
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "caption": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "displayOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["imageUrl", "category", "displayOrder", "isActive", "createdAt"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Verified customer review displayed on the salon website.",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "serviceUsed": { "type": "string", "maxLength": 100 },
+        "review": { "type": "string", "minLength": 5, "maxLength": 500 },
+        "rating": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "displayOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "review", "rating", "isActive", "displayOrder", "createdAt"]
+    },
+    "NotificationLog": {
+      "title": "NotificationLog",
+      "description": "Email/WhatsApp notification queue and delivery audit log.",
+      "type": "object",
+      "properties": {
+        "appointmentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "bookingReference": { "type": "string", "maxLength": 40 },
+        "notificationType": { "type": "string", "maxLength": 60 },
+        "channel": { "type": "string", "enum": ["email", "whatsapp_planned"] },
+        "recipient": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "maxLength": 180 },
+        "bodyPreview": { "type": "string", "maxLength": 600 },
+        "deliveryStatus": { "type": "string", "enum": ["pending_provider", "logged"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["appointmentId", "notificationType", "channel", "recipient", "deliveryStatus", "createdAt"]
+    },
+    "Profile": {
+      "title": "Profile",
+      "description": "Authenticated admin or staff operator account profile.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "fullName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "staff"] },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "fullName", "email", "role", "isActive", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/salon_settings/{settingsId}": {
+      "schema": { "$ref": "#/entities/SalonSettings" },
+      "description": "Publicly readable salon configuration and editable website content."
+    },
+    "/service_categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/ServiceCategory" },
+      "description": "Service categories (Hair, Skin, Makeup, Nails, Spa, Bridal)."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/Service" },
+      "description": "Active and archived salon services."
+    },
+    "/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffMember" },
+      "description": "Stylist profiles, specialisations, service assignments, and working schedules."
+    },
+    "/staff_leaves/{leaveId}": {
+      "schema": { "$ref": "#/entities/StaffLeave" },
+      "description": "Private admin-only staff leave and holiday records."
+    },
+    "/staff_blocks/{blockId}": {
+      "schema": { "$ref": "#/entities/StaffBlock" },
+      "description": "Public non-PII date unavailability blocks for booking calendar."
+    },
+    "/slot_locks/{lockId}": {
+      "schema": { "$ref": "#/entities/SlotLock" },
+      "description": "Atomic non-PII time slot reservations preventing overlapping stylist bookings."
+    },
+    "/appointments/{appointmentId}": {
+      "schema": { "$ref": "#/entities/Appointment" },
+      "description": "Private appointment records containing customer contact details and booking snapshots."
+    },
+    "/appointment_events/{eventId}": {
+      "schema": { "$ref": "#/entities/AppointmentEvent" },
+      "description": "Audit log of appointment confirmations, reschedules, cancellations, and status updates."
+    },
+    "/customers/{customerId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Private salon customer directory."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Manual and online payment/refund ledger."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Active promotional offers and packages."
+    },
+    "/gallery/{itemId}": {
+      "schema": { "$ref": "#/entities/GalleryItem" },
+      "description": "Published salon gallery items."
+    },
+    "/testimonials/{itemId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Published customer testimonials."
+    },
+    "/notifications/{notifId}": {
+      "schema": { "$ref": "#/entities/NotificationLog" },
+      "description": "Notification queue and audit log."
+    },
+    "/profiles/{uid}": {
+      "schema": { "$ref": "#/entities/Profile" },
+      "description": "Owner and staff RBAC profiles."
+    }
+  }
+}
