@@ -29,6 +29,7 @@ export const Home: React.FC = () => {
   const { navigate } = useRouter();
   const { settings, categories, services, staff, gallery, testimonials } = useSalon();
   const [spotlightTab, setSpotlightTab] = useState<'artists' | 'gallery'>('artists');
+  const [activeDisciplineIdx, setActiveDisciplineIdx] = useState(0);
 
   const activeServices = services.filter((s) => s.isActive);
   const featuredStaff = staff.filter((s) => s.isActive).slice(0, 4);
@@ -57,8 +58,11 @@ export const Home: React.FC = () => {
       imageUrl: leadService?.imageUrl || cat?.imageUrl || settings.heroImageUrl,
       startingPrice: minPrice,
       leadService,
+      serviceCount: catServices.length,
     };
   });
+
+  const activeShowcase = signatureShowcases[activeDisciplineIdx] || signatureShowcases[0];
 
   const experienceItems =
     settings.whyChooseUs && settings.whyChooseUs.length >= 3
@@ -66,84 +70,131 @@ export const Home: React.FC = () => {
       : EXPERIENCE_PILLARS;
 
   return (
-    <div className="bg-[#06060B] text-[#F5F6FA]">
-      {/* 1. Cinematic Hero */}
-      <section className="relative min-h-[76vh] lg:min-h-[82vh] w-full overflow-hidden bg-[#06060B] flex items-end">
-        <SafeImage
-          src={settings.heroImageUrl}
-          alt={`${settings.salonName} luxury atelier`}
-          loading="eager"
-          className="absolute inset-0 w-full h-full object-cover object-center"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#06060B] via-[#06060B]/65 to-[#080716]/40" />
+    <div className="bg-[#101010] text-[#C7C1B8]">
+      {/* 1. Primary Dark Editorial Hero (#101010) */}
+      <section className="bg-[#101010] pt-24 sm:pt-28 lg:pt-36 pb-14 lg:pb-20">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <div className="lg:col-span-7 flex flex-col justify-center">
+              <div className="inline-flex items-center gap-3 mb-5">
+                <span aria-hidden="true" className="w-8 h-[1px] bg-[#C6A56B]" />
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#A89B8A] font-medium">
+                  {settings.city} Atelier · {settings.tagline}
+                </p>
+              </div>
 
-        <div className="relative z-10 max-w-7xl mx-auto w-full px-5 sm:px-8 pt-28 pb-12 lg:pb-16">
-          <div className="max-w-2xl">
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#00E5FF] font-semibold mb-4">
-              {settings.city} Atelier · {settings.tagline}
-            </p>
-            <h1 className="font-serif text-[clamp(2.85rem,6vw,5.25rem)] font-normal leading-[0.95] tracking-[-0.02em] text-white">
-              {settings.heroHeadline}
-            </h1>
-            <p className="mt-5 text-sm sm:text-lg text-[#D7DCEF] font-light leading-relaxed max-w-lg">
-              {settings.heroDescription}
-            </p>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
-              <button
-                type="button"
-                onClick={() => navigate('/book')}
-                className="px-7 py-3.5 bg-[#00E5FF] text-[#06060B] text-xs uppercase tracking-[0.2em] font-bold hover:bg-[#5CF0FF] shadow-[0_0_26px_rgba(0,229,255,0.28)] transition-all inline-flex items-center gap-2.5 cursor-pointer"
-              >
-                Book Your Experience
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={() => navigate('/services')}
-                className="px-6 py-3.5 border border-[#A78BFA]/50 bg-[#0D0E17]/75 text-[#F5F6FA] text-xs uppercase tracking-[0.2em] font-medium hover:border-[#00E5FF] hover:text-white transition-colors cursor-pointer"
-              >
-                Explore Menu
-              </button>
+              <h1 className="font-serif text-[clamp(3rem,6vw,5.25rem)] font-normal leading-[0.95] tracking-[-0.02em] text-white max-w-2xl">
+                {settings.heroHeadline}
+              </h1>
+
+              <p className="mt-6 text-base sm:text-lg text-[#C7C1B8] leading-relaxed max-w-lg">
+                {settings.heroDescription}
+              </p>
+
+              <div className="mt-9 flex flex-wrap items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => navigate('/book')}
+                  className="px-7 py-3.5 bg-[#C6A56B] text-[#101010] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#D8BD8B] transition-colors inline-flex items-center gap-2.5 cursor-pointer"
+                >
+                  Book Your Experience
+                  <ArrowRight className="w-4 h-4" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/services')}
+                  className="px-6 py-3.5 border border-[#C6A56B]/45 bg-[#191919] text-[#F5F0E8] text-xs uppercase tracking-[0.18em] font-medium hover:border-[#D8BD8B] hover:text-white transition-colors cursor-pointer"
+                >
+                  Explore Menu
+                </button>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <div className="bg-[#191919] border border-[#2C2823] p-3">
+                <div className="aspect-[4/5] w-full overflow-hidden bg-[#202020]">
+                  <SafeImage
+                    src={settings.heroImageUrl}
+                    alt={`${settings.salonName} luxury atelier`}
+                    loading="eager"
+                    className="w-full h-full object-cover object-center"
+                  />
+                </div>
+                <div className="pt-3 px-1 flex items-center justify-between text-[11px] uppercase tracking-[0.18em] text-[#A89B8A]">
+                  <span className="font-medium text-[#F5F0E8]">{settings.salonName} Studio</span>
+                  <span className="text-[#C6A56B]">Tue – Sun · Private Suites</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Full-width Studio Strip Below Hero Split */}
+          <div className="mt-12 pt-7 border-t border-[#26231F] grid grid-cols-1 sm:grid-cols-3 gap-6">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#A89B8A] font-medium">
+                Sanctuary
+              </p>
+              <p className="font-serif text-xl sm:text-2xl text-white mt-1">
+                Lavelle Road, {settings.city}
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#A89B8A] font-medium">
+                Curated Menu
+              </p>
+              <p className="font-serif text-xl sm:text-2xl text-white mt-1 tabular-nums">
+                {activeServices.length}+ Bespoke Treatments
+              </p>
+            </div>
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.2em] text-[#A89B8A] font-medium">
+                Reservations
+              </p>
+              <p className="font-serif text-xl sm:text-2xl text-white mt-1">
+                Instant Online Confirmation
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. Atelier Philosophy & Signature Disciplines */}
-      <section className="bg-[#06060B] py-14 lg:py-20">
-        <div className="max-w-7xl mx-auto px-5 sm:px-8 space-y-14">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+      {/* 2. Warm Ivory Alternating Section — Brand Philosophy (#F5F0E8) */}
+      <section className="bg-[#F5F0E8] text-[#101010] border-y border-[#E2D9CB] py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-stretch">
             <div className="lg:col-span-5">
-              <div className="group h-[320px] sm:h-[400px] lg:h-full overflow-hidden bg-[#0D0E17] border border-[#23263E] hover:border-[#00E5FF]/45 transition-colors">
-                <SafeImage
-                  src="/src/assets/images/editorial_brand_atelier_1796796437676.jpg"
-                  alt="SalonFlow architectural interior and consultation counter"
-                  className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                />
+              <div className="group h-full bg-white border border-[#DCD2C3] p-2.5">
+                <div className="h-[320px] sm:h-[400px] lg:h-full overflow-hidden bg-[#EAE2D6]">
+                  <SafeImage
+                    src="/src/assets/images/editorial_brand_atelier_1796796437676.jpg"
+                    alt="SalonFlow architectural interior and consultation counter"
+                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  />
+                </div>
               </div>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col justify-between gap-8">
+            <div className="lg:col-span-7 flex flex-col justify-between gap-10 py-2">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#00E5FF] font-semibold mb-3">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#856737] font-semibold mb-3">
                   Brand Philosophy
                 </p>
-                <h2 className="font-serif text-[clamp(2rem,3.6vw,3rem)] font-normal leading-[1.08] text-white">
+                <h2 className="font-serif text-[clamp(2.1rem,3.8vw,3.25rem)] font-normal leading-[1.08] text-[#101010]">
                   {settings.aboutTitle}
                 </h2>
-                <p className="mt-4 text-sm sm:text-base text-[#A1A6C2] leading-relaxed max-w-2xl">
+                <p className="mt-5 text-sm sm:text-base text-[#4A4239] leading-relaxed max-w-2xl">
                   {settings.aboutDescription}
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 pt-6 border-t border-[#23263E]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-7 pt-7 border-t border-[#DCD2C3]">
                 {experienceItems.map((pillar, idx) => (
                   <div key={pillar.title}>
-                    <span className="text-[11px] font-mono tracking-[0.18em] text-[#A78BFA] tabular-nums">
+                    <span className="text-[11px] font-mono tracking-[0.18em] text-[#856737] font-semibold tabular-nums">
                       0{idx + 1}
                     </span>
-                    <h3 className="font-serif text-xl text-white mt-1.5">{pillar.title}</h3>
-                    <p className="mt-1.5 text-xs text-[#A1A6C2] leading-relaxed">
+                    <h3 className="font-serif text-2xl text-[#101010] mt-1">{pillar.title}</h3>
+                    <p className="mt-2 text-xs text-[#4A4239] leading-relaxed">
                       {pillar.description}
                     </p>
                   </div>
@@ -151,88 +202,132 @@ export const Home: React.FC = () => {
               </div>
             </div>
           </div>
+        </div>
+      </section>
 
-          {/* Compact 4-Column Signature Services Strip */}
-          <div className="pt-10 border-t border-[#23263E]">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#00E5FF] font-semibold mb-1.5">
-                  Curated Disciplines
-                </p>
-                <h2 className="font-serif text-3xl sm:text-4xl font-normal text-white">
-                  Signature Services
-                </h2>
-              </div>
-              <button
-                type="button"
-                onClick={() => navigate('/services')}
-                className="text-xs uppercase tracking-[0.18em] font-medium text-[#00E5FF] hover:text-white transition-colors inline-flex items-center gap-2 pb-1 border-b border-[#00E5FF]/60 hover:border-white self-start sm:self-auto cursor-pointer"
-              >
-                View Full Menu
-                <ArrowRight className="w-3.5 h-3.5" />
-              </button>
+      {/* 3. Secondary Dark Section — Interactive Signature Disciplines (#191919) */}
+      <section className="bg-[#191919] text-[#C7C1B8] py-16 lg:py-24">
+        <div className="max-w-7xl mx-auto px-5 sm:px-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+            <div>
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A56B] font-semibold mb-2">
+                Curated Disciplines
+              </p>
+              <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-white">
+                Signature Services
+              </h2>
             </div>
+            <button
+              type="button"
+              onClick={() => navigate('/services')}
+              className="text-xs uppercase tracking-[0.18em] font-medium text-[#D8BD8B] hover:text-white transition-colors inline-flex items-center gap-2 pb-1 border-b border-[#C6A56B]/60 hover:border-white self-start sm:self-auto cursor-pointer"
+            >
+              View Full Menu
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {signatureShowcases.map((item, idx) => (
-                <article
-                  key={item.name}
-                  className="group bg-[#0D0E17] border border-[#23263E] flex flex-col hover:border-[#00E5FF]/55 transition-colors"
-                >
-                  <div className="aspect-[4/3] w-full overflow-hidden bg-[#131524]">
-                    <SafeImage
-                      src={item.imageUrl}
-                      alt={`${item.name} studio artistry`}
-                      fallbackTitle={item.name}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="p-5 flex-1 flex flex-col justify-between">
-                    <div>
-                      <p className="text-[11px] uppercase tracking-[0.18em] text-[#A78BFA] font-medium tabular-nums">
-                        0{idx + 1} · {item.name}
-                      </p>
-                      <h3 className="font-serif text-2xl text-white mt-1">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            {/* Interactive Index List */}
+            <div className="lg:col-span-5 flex flex-col gap-3">
+              {signatureShowcases.map((item, idx) => {
+                const isActive = idx === activeDisciplineIdx;
+                return (
+                  <button
+                    key={item.name}
+                    type="button"
+                    onClick={() => setActiveDisciplineIdx(idx)}
+                    onMouseEnter={() => setActiveDisciplineIdx(idx)}
+                    className={`w-full text-left py-5 px-5 transition-colors flex items-center justify-between gap-4 cursor-pointer border ${
+                      isActive
+                        ? 'bg-[#202020] border-[#C6A56B]'
+                        : 'bg-[#191919] border-[#2A2622] hover:bg-[#202020] hover:border-[#3A342D]'
+                    }`}
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2.5 text-[11px] uppercase tracking-[0.18em] font-medium">
+                        <span className="font-mono text-[#A89B8A] tabular-nums">0{idx + 1}</span>
+                        <span className={isActive ? 'text-[#D8BD8B]' : 'text-[#C6A56B]'}>
+                          {item.name}
+                        </span>
+                      </div>
+                      <p className="font-serif text-2xl text-white mt-1 truncate">
                         {item.leadService?.name || item.name}
-                      </h3>
+                      </p>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-[#23263E] flex items-center justify-between">
-                      <span className="font-serif text-lg text-[#F5F6FA] tabular-nums">
+                    <div className="text-right shrink-0">
+                      <span className="font-serif text-lg text-[#F5F0E8] tabular-nums block">
                         From {formatCurrency(item.startingPrice, settings.currency)}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() =>
-                          navigate('/book', {
-                            preselectedServiceIds: item.leadService ? [item.leadService.id] : [],
-                          })
-                        }
-                        className="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#00E5FF] hover:text-white inline-flex items-center gap-1 cursor-pointer"
-                      >
-                        Book
-                        <ArrowRight className="w-3 h-3" />
-                      </button>
+                      <span className="text-[10px] uppercase tracking-[0.16em] text-[#A89B8A] tabular-nums">
+                        {item.serviceCount} rituals
+                      </span>
                     </div>
-                  </div>
-                </article>
-              ))}
+                  </button>
+                );
+              })}
             </div>
+
+            {/* Active Spotlight Card (#202020) */}
+            {activeShowcase && (
+              <div className="lg:col-span-7 bg-[#202020] border border-[#2E2A25] p-5 sm:p-7 flex flex-col justify-between">
+                <div className="aspect-[16/9] w-full overflow-hidden bg-[#101010] border border-[#2A2622]">
+                  <SafeImage
+                    src={activeShowcase.imageUrl}
+                    alt={`${activeShowcase.name} studio artistry`}
+                    fallbackTitle={activeShowcase.name}
+                    className="w-full h-full object-cover transition-transform duration-700"
+                  />
+                </div>
+                <div className="pt-6 flex flex-col sm:flex-row sm:items-end justify-between gap-5">
+                  <div className="max-w-lg">
+                    <p className="text-[11px] uppercase tracking-[0.18em] text-[#A89B8A] font-medium tabular-nums">
+                      <span className="text-[#C6A56B]">{activeShowcase.name}</span>
+                      {' · '}
+                      {activeShowcase.leadService
+                        ? `${activeShowcase.leadService.durationMinutes} min`
+                        : 'Bespoke Duration'}
+                    </p>
+                    <h3 className="font-serif text-2xl sm:text-3xl text-white mt-1">
+                      {activeShowcase.leadService?.name || activeShowcase.name}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-[#C7C1B8] mt-2 leading-relaxed">
+                      {activeShowcase.description}
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      navigate('/book', {
+                        preselectedServiceIds: activeShowcase.leadService
+                          ? [activeShowcase.leadService.id]
+                          : [],
+                      })
+                    }
+                    className="px-6 py-3 bg-[#C6A56B] text-[#101010] text-[11px] uppercase tracking-[0.18em] font-semibold hover:bg-[#D8BD8B] transition-colors inline-flex items-center gap-2 whitespace-nowrap shrink-0 self-start sm:self-end cursor-pointer"
+                  >
+                    Book {activeShowcase.name}
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+            )}
           </div>
         </div>
       </section>
 
-      {/* 3. Tabbed Studio Showcase: Creative Collective & Studio Gallery */}
-      <section className="bg-[#0D0E17] border-y border-[#23263E] py-14 lg:py-20">
+      {/* 4. Warm Ivory Alternating Section — Creative Collective & Beauty Journal (#F5F0E8) */}
+      <section className="bg-[#F5F0E8] text-[#101010] border-y border-[#E2D9CB] py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-5 mb-10">
-            <div className="flex items-center gap-1 p-1 bg-[#06060B] border border-[#23263E] w-fit">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-5 mb-10 pb-5 border-b border-[#DCD2C3]">
+            <div className="flex items-center gap-6">
               <button
                 type="button"
                 onClick={() => setSpotlightTab('artists')}
-                className={`px-4 py-2 text-[11px] uppercase tracking-[0.16em] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                className={`pb-2 text-xs uppercase tracking-[0.18em] font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                   spotlightTab === 'artists'
-                    ? 'bg-[#00E5FF] text-[#06060B] font-bold'
-                    : 'text-[#A1A6C2] hover:text-white'
+                    ? 'text-[#101010] border-[#C6A56B]'
+                    : 'text-[#6A5F52] border-transparent hover:text-[#101010]'
                 }`}
               >
                 Meet the Artists
@@ -240,10 +335,10 @@ export const Home: React.FC = () => {
               <button
                 type="button"
                 onClick={() => setSpotlightTab('gallery')}
-                className={`px-4 py-2 text-[11px] uppercase tracking-[0.16em] font-medium transition-colors whitespace-nowrap cursor-pointer ${
+                className={`pb-2 text-xs uppercase tracking-[0.18em] font-semibold border-b-2 transition-colors whitespace-nowrap cursor-pointer ${
                   spotlightTab === 'gallery'
-                    ? 'bg-[#00E5FF] text-[#06060B] font-bold'
-                    : 'text-[#A1A6C2] hover:text-white'
+                    ? 'text-[#101010] border-[#C6A56B]'
+                    : 'text-[#6A5F52] border-transparent hover:text-[#101010]'
                 }`}
               >
                 Beauty Journal
@@ -253,7 +348,7 @@ export const Home: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate(spotlightTab === 'artists' ? '/team' : '/gallery')}
-              className="text-xs uppercase tracking-[0.18em] font-medium text-[#00E5FF] hover:text-white transition-colors inline-flex items-center gap-2 pb-1 border-b border-[#00E5FF]/60 hover:border-white self-start sm:self-auto cursor-pointer"
+              className="text-xs uppercase tracking-[0.18em] font-semibold text-[#856737] hover:text-[#101010] transition-colors inline-flex items-center gap-2 pb-1 border-b border-[#C6A56B] hover:border-[#101010] self-start sm:self-auto cursor-pointer"
             >
               {spotlightTab === 'artists' ? 'All Artists & Hours' : 'Open Full Gallery'}
               <ArrowRight className="w-3.5 h-3.5" />
@@ -265,31 +360,31 @@ export const Home: React.FC = () => {
               {featuredStaff.map((member) => (
                 <article
                   key={member.id}
-                  className="group bg-[#06060B] border border-[#23263E] flex flex-col hover:border-[#00E5FF]/55 transition-colors"
+                  className="group bg-white border border-[#DCD2C3] flex flex-col hover:border-[#C6A56B] transition-colors"
                 >
-                  <div className="aspect-[4/5] w-full overflow-hidden bg-[#131524]">
+                  <div className="aspect-[4/5] w-full overflow-hidden bg-[#EAE2D6]">
                     <SafeImage
                       src={member.profileImageUrl}
                       alt={member.fullName}
                       fallbackTitle={member.fullName}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      className="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   </div>
                   <div className="p-5 flex-1 flex flex-col justify-between">
                     <div>
-                      <p className="text-[11px] uppercase tracking-[0.16em] text-[#A78BFA] font-medium">
+                      <p className="text-[11px] uppercase tracking-[0.16em] text-[#856737] font-semibold">
                         {member.designation}
                       </p>
-                      <h3 className="font-serif text-2xl text-white mt-1">{member.fullName}</h3>
+                      <h3 className="font-serif text-2xl text-[#101010] mt-1">{member.fullName}</h3>
                     </div>
-                    <div className="mt-4 pt-3 border-t border-[#23263E]">
+                    <div className="mt-4 pt-3 border-t border-[#EAE2D6]">
                       <button
                         type="button"
                         onClick={() => navigate('/book', { preselectedStaffId: member.id })}
-                        className="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#00E5FF] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+                        className="text-[11px] uppercase tracking-[0.16em] font-semibold text-[#101010] hover:text-[#856737] inline-flex items-center gap-1.5 cursor-pointer transition-colors"
                       >
                         Book with {member.fullName.split(' ')[0]}
-                        <ArrowRight className="w-3.5 h-3.5" />
+                        <ArrowRight className="w-3.5 h-3.5 text-[#C6A56B]" />
                       </button>
                     </div>
                   </div>
@@ -297,47 +392,73 @@ export const Home: React.FC = () => {
               ))}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-              {journalGallery.map((item) => (
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+              {journalGallery[0] && (
                 <button
-                  key={item.id}
                   type="button"
                   onClick={() => navigate('/gallery')}
-                  className="group relative block w-full aspect-[4/5] overflow-hidden bg-[#131524] border border-[#23263E] hover:border-[#00E5FF]/55 text-left cursor-pointer transition-colors"
+                  className="lg:col-span-6 group relative block w-full aspect-[4/5] lg:aspect-auto lg:min-h-[460px] overflow-hidden bg-[#202020] border border-[#DCD2C3] hover:border-[#C6A56B] text-left cursor-pointer transition-colors"
                 >
                   <SafeImage
-                    src={item.imageUrl}
-                    alt={item.caption || item.category}
+                    src={journalGallery[0].imageUrl}
+                    alt={journalGallery[0].caption || journalGallery[0].category}
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#06060B]/92 via-[#06060B]/25 to-transparent flex flex-col justify-end p-5">
-                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#00E5FF] font-semibold">
-                      {item.category}
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/88 via-[#101010]/20 to-transparent flex flex-col justify-end p-6">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#D8BD8B] font-semibold">
+                      {journalGallery[0].category}
                     </span>
-                    {item.caption && (
-                      <p className="text-sm text-white mt-1 leading-snug">{item.caption}</p>
+                    {journalGallery[0].caption && (
+                      <p className="font-serif text-2xl text-white mt-1 leading-snug">
+                        {journalGallery[0].caption}
+                      </p>
                     )}
                   </div>
                 </button>
-              ))}
+              )}
+
+              <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-6">
+                {journalGallery.slice(1, 3).map((item) => (
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => navigate('/gallery')}
+                    className="group relative block w-full aspect-[16/10] lg:aspect-[16/9] overflow-hidden bg-[#202020] border border-[#DCD2C3] hover:border-[#C6A56B] text-left cursor-pointer transition-colors"
+                  >
+                    <SafeImage
+                      src={item.imageUrl}
+                      alt={item.caption || item.category}
+                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#101010]/88 via-[#101010]/20 to-transparent flex flex-col justify-end p-5">
+                      <span className="text-[10px] uppercase tracking-[0.2em] text-[#D8BD8B] font-semibold">
+                        {item.category}
+                      </span>
+                      {item.caption && (
+                        <p className="text-sm text-white mt-1 leading-snug">{item.caption}</p>
+                      )}
+                    </div>
+                  </button>
+                ))}
+              </div>
             </div>
           )}
         </div>
       </section>
 
-      {/* 4. Client Note & Private Reservations Band */}
-      <section className="bg-[#101226] border-t border-[#00E5FF]/30 text-white py-16 lg:py-20">
+      {/* 5. Primary Dark Closing Band — Client Note & Private Reservations (#101010) */}
+      <section className="bg-[#101010] text-white py-16 lg:py-24">
         <div className="max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
           {leadTestimonial && (
-            <blockquote className="lg:col-span-6 lg:pr-10 lg:border-r border-[#23263E]">
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#A78BFA] font-semibold mb-4">
+            <blockquote className="lg:col-span-6 lg:pr-10 lg:border-r border-[#2A2621]">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#C6A56B] font-semibold mb-4">
                 Client Note
               </p>
-              <p className="font-serif italic text-2xl sm:text-3xl text-[#F5F6FA] leading-[1.38]">
+              <p className="font-serif italic text-2xl sm:text-3xl text-[#F5F0E8] leading-[1.38]">
                 “{leadTestimonial.review}”
               </p>
-              <footer className="mt-5 text-xs uppercase tracking-[0.16em] text-[#A1A6C2]">
-                <span className="text-[#00E5FF] font-semibold">{leadTestimonial.customerName}</span>
+              <footer className="mt-5 text-xs uppercase tracking-[0.16em] text-[#A89B8A]">
+                <span className="text-[#D8BD8B] font-semibold">{leadTestimonial.customerName}</span>
                 {leadTestimonial.serviceUsed && (
                   <>
                     <span aria-hidden="true"> · </span>
@@ -349,20 +470,20 @@ export const Home: React.FC = () => {
           )}
 
           <div className={leadTestimonial ? 'lg:col-span-6 lg:pl-4' : 'lg:col-span-12 text-center'}>
-            <p className="text-[11px] uppercase tracking-[0.24em] text-[#00E5FF] font-semibold mb-3">
+            <p className="text-[11px] uppercase tracking-[0.24em] text-[#C6A56B] font-semibold mb-3">
               Private Reservations
             </p>
             <h2 className="font-serif text-[clamp(2.15rem,4vw,3.5rem)] font-normal leading-[1.06] text-white">
               Your Next Chapter Starts Here.
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-[#D7DCEF]/85 max-w-md leading-relaxed">
+            <p className="mt-3 text-sm sm:text-base text-[#C7C1B8] max-w-md leading-relaxed">
               Reserve your preferred artist, treatment ritual, and private suite online with instant confirmation.
             </p>
-            <div className="mt-7 flex flex-wrap items-center gap-4">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
               <button
                 type="button"
                 onClick={() => navigate('/book')}
-                className="px-8 py-3.5 bg-[#00E5FF] text-[#06060B] text-xs uppercase tracking-[0.18em] font-bold hover:bg-[#5CF0FF] shadow-[0_0_26px_rgba(0,229,255,0.28)] transition-all inline-flex items-center gap-2.5 cursor-pointer"
+                className="px-8 py-3.5 bg-[#C6A56B] text-[#101010] text-xs uppercase tracking-[0.18em] font-semibold hover:bg-[#D8BD8B] transition-colors inline-flex items-center gap-2.5 cursor-pointer"
               >
                 Book Appointment
                 <ArrowRight className="w-4 h-4" />
@@ -370,7 +491,7 @@ export const Home: React.FC = () => {
               <button
                 type="button"
                 onClick={() => navigate('/contact')}
-                className="px-6 py-3.5 border border-[#A78BFA]/50 text-white text-xs uppercase tracking-[0.18em] font-medium hover:border-[#00E5FF] transition-colors cursor-pointer"
+                className="px-6 py-3.5 border border-[#C6A56B]/45 bg-[#191919] text-[#F5F0E8] text-xs uppercase tracking-[0.18em] font-medium hover:border-[#D8BD8B] hover:text-white transition-colors cursor-pointer"
               >
                 Hours &amp; Concierge
               </button>

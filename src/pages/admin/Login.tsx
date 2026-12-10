@@ -38,16 +38,16 @@ export const AdminLogin: React.FC = () => {
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="inline-flex items-center gap-1.5 text-xs text-[#B7A18D] hover:text-white mb-8 transition-colors cursor-pointer"
+          className="inline-flex items-center gap-1.5 text-xs text-[#D4B883] hover:text-white mb-8 transition-colors cursor-pointer"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to {settings.salonName}
         </button>
 
-        <div className="pb-6 border-b border-[#B7A18D]/15 mb-6">
-          <div className="flex items-center gap-2 text-[#B7A18D] text-[11px] font-medium tracking-[0.2em] uppercase mb-3">
+        <div className="pb-6 border-b border-[#D4B883]/18 mb-6">
+          <div className="flex items-center gap-2 text-[#D4B883] text-[11px] font-medium tracking-[0.2em] uppercase mb-3">
             <Lock className="w-3 h-3" />
-            <span>Atelier Management</span>
+            <span>Hospitality Suite</span>
           </div>
           <h1>
             <SalonLogo
@@ -56,26 +56,26 @@ export const AdminLogin: React.FC = () => {
               variant="login"
             />
           </h1>
-          <p className="text-xs text-[#A39B95] mt-2">Owner &amp; Staff Operations Portal</p>
+          <p className="text-xs text-[#96ABA2] mt-2">Owner &amp; Staff Concierge Operations</p>
         </div>
 
-        <p className="text-sm text-[#C7C0BA] leading-relaxed">
+        <p className="text-sm text-[#D2DDD7] leading-relaxed">
           Sign in with your authorized Google account to manage appointments, stylists, services, payments, and live website content.
         </p>
 
         {authError && (
-          <div className="mt-5 p-3.5 rounded-sm bg-[#713B4C]/20 border border-[#713B4C]/60 text-xs text-[#F3D7E0]">
+          <div className="mt-5 p-3.5 rounded-sm bg-[#6B2737]/25 border border-[#9E475B]/60 text-xs text-[#F6CFD7]">
             {authError}
           </div>
         )}
 
         {user && !isAdmin && (
-          <div className="mt-5 p-4 rounded-sm bg-[#713B4C]/18 border border-[#713B4C]/55 text-[#EFE7E1] text-xs space-y-2.5">
-            <div className="flex items-center gap-2 font-semibold text-[#B7A18D]">
+          <div className="mt-5 p-4 rounded-sm bg-[#6B2737]/22 border border-[#9E475B]/55 text-[#F4F7F5] text-xs space-y-2.5">
+            <div className="flex items-center gap-2 font-semibold text-[#D4B883]">
               <ShieldAlert className="w-4 h-4 shrink-0" />
               Access Not Authorized
             </div>
-            <p className="text-[#D4CBC3] leading-relaxed">
+            <p className="text-[#D2DDD7] leading-relaxed">
               Signed in as <strong className="text-white">{user.email}</strong>, which does not currently have owner or staff permissions for {settings.salonName}. Ask the salon owner to grant access to this Google email in Settings.
             </p>
             <div className="pt-1 flex flex-wrap gap-2">
@@ -90,7 +90,7 @@ export const AdminLogin: React.FC = () => {
               <button
                 type="button"
                 onClick={() => signOut()}
-                className="px-4 py-2 rounded-sm bg-[#090909] hover:border-[#B7A18D] border border-[#B7A18D]/30 text-[#F4F1EE] text-xs font-medium transition-colors cursor-pointer"
+                className="px-4 py-2 rounded-sm bg-[#07110E] hover:border-[#D4B883] border border-[#D4B883]/30 text-[#F4F7F5] text-xs font-medium transition-colors cursor-pointer"
               >
                 Sign Out &amp; Switch Account
               </button>

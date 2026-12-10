@@ -142,7 +142,7 @@ export const AdminPortal: React.FC = () => {
   if (!authReady) {
     return (
       <div className="admin-portal admin-noir-bg min-h-screen flex items-center justify-center p-6">
-        <p className="text-sm text-[#B7A18D]">Checking administrator session...</p>
+        <p className="text-sm text-[#D4B883]">Checking administrator session...</p>
       </div>
     );
   }
@@ -179,9 +179,9 @@ export const AdminPortal: React.FC = () => {
 
   const renderSidebarContent = (onAfterClick?: () => void) => (
     <>
-      <div className="px-5 pt-6 pb-5 border-b border-[#B7A18D]/15">
-        <p className="text-[10px] uppercase tracking-[0.22em] text-[#B7A18D] mb-2">
-          Atelier Console
+      <div className="px-5 pt-6 pb-5 border-b border-[#D4B883]/18">
+        <p className="text-[10px] uppercase tracking-[0.22em] text-[#D4B883] mb-2">
+          Royal Emerald Suite
         </p>
         <SalonLogo
           salonName={settings.salonName}
@@ -205,19 +205,19 @@ export const AdminPortal: React.FC = () => {
               className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-sm text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
                 active
                   ? 'admin-active-nav text-white'
-                  : 'text-[#A39B95] hover:bg-[#171719] hover:text-[#F4F1EE]'
+                  : 'text-[#96ABA2] hover:bg-[#0F1E19] hover:text-[#F4F7F5]'
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
-                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#B7A18D]' : 'text-[#87807A]'}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#D4B883]' : 'text-[#7C9289]'}`} />
                 <span className="truncate">{item.label}</span>
               </span>
-              {active && <ChevronRight className="w-3.5 h-3.5 text-[#B7A18D] shrink-0" />}
+              {active && <ChevronRight className="w-3.5 h-3.5 text-[#D4B883] shrink-0" />}
             </button>
           );
         })}
 
-        <div className="my-3 border-t border-[#B7A18D]/15" />
+        <div className="my-3 border-t border-[#D4B883]/16" />
 
         <button
           type="button"
@@ -228,60 +228,60 @@ export const AdminPortal: React.FC = () => {
           className={`w-full flex items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-sm text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap ${
             activeTab === 'settings'
               ? 'admin-active-nav text-white'
-              : 'text-[#A39B95] hover:bg-[#171719] hover:text-[#F4F1EE]'
+              : 'text-[#96ABA2] hover:bg-[#0F1E19] hover:text-[#F4F7F5]'
           }`}
         >
           <span className="flex items-center gap-3">
             <SettingsIcon
-              className={`w-4 h-4 shrink-0 ${activeTab === 'settings' ? 'text-[#B7A18D]' : 'text-[#87807A]'}`}
+              className={`w-4 h-4 shrink-0 ${activeTab === 'settings' ? 'text-[#D4B883]' : 'text-[#7C9289]'}`}
             />
             <span>Settings</span>
           </span>
-          {activeTab === 'settings' && <ChevronRight className="w-3.5 h-3.5 text-[#B7A18D] shrink-0" />}
+          {activeTab === 'settings' && <ChevronRight className="w-3.5 h-3.5 text-[#D4B883] shrink-0" />}
         </button>
 
         <button
           type="button"
           onClick={() => navigate('/')}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-[13px] font-medium text-[#A39B95] hover:bg-[#171719] hover:text-[#F4F1EE] transition-colors cursor-pointer whitespace-nowrap"
+          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-[13px] font-medium text-[#96ABA2] hover:bg-[#0F1E19] hover:text-[#F4F7F5] transition-colors cursor-pointer whitespace-nowrap"
         >
-          <ExternalLink className="w-4 h-4 shrink-0 text-[#87807A]" />
+          <ExternalLink className="w-4 h-4 shrink-0 text-[#7C9289]" />
           <span>View Public Site</span>
         </button>
 
         <button
           type="button"
           onClick={() => signOut()}
-          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-[13px] font-medium text-[#A39B95] hover:bg-[#713B4C]/20 hover:text-[#F3D7E0] transition-colors cursor-pointer whitespace-nowrap"
+          className="w-full flex items-center gap-3 px-3.5 py-2.5 rounded-sm text-[13px] font-medium text-[#96ABA2] hover:bg-[#6B2737]/25 hover:text-[#F6CFD7] transition-colors cursor-pointer whitespace-nowrap"
         >
-          <LogOut className="w-4 h-4 shrink-0 text-[#87807A]" />
+          <LogOut className="w-4 h-4 shrink-0 text-[#7C9289]" />
           <span>Sign Out</span>
         </button>
       </nav>
 
       {/* Bottom Collection Summary Panel */}
-      <div className="p-3.5 border-t border-[#B7A18D]/15">
-        <div className="rounded-sm bg-[#171719] border border-[#B7A18D]/18 p-4 space-y-3">
+      <div className="p-3.5 border-t border-[#D4B883]/16">
+        <div className="rounded-sm bg-[#0F1E19] border border-[#D4B883]/20 p-4 space-y-3">
           <div className="flex items-start gap-3">
-            <div className="w-8 h-8 rounded-sm bg-[#713B4C]/25 border border-[#B7A18D]/25 flex items-center justify-center shrink-0">
-              <TrendingUp className="w-4 h-4 text-[#B7A18D]" />
+            <div className="w-8 h-8 rounded-sm bg-[#0E5A43]/35 border border-[#D4B883]/28 flex items-center justify-center shrink-0">
+              <TrendingUp className="w-4 h-4 text-[#D4B883]" />
             </div>
             <div className="min-w-0">
               <p className="text-xs font-medium text-white leading-snug">
                 Monthly Collection
               </p>
-              <p className="text-[11px] text-[#B7A18D] mt-0.5 tabular-nums">
+              <p className="text-[11px] text-[#D4B883] mt-0.5 tabular-nums">
                 {sidebarMetrics.collectionPct}% settled
               </p>
             </div>
           </div>
-          <div className="h-1.5 w-full bg-[#090909] border border-[#B7A18D]/15 overflow-hidden">
+          <div className="h-1.5 w-full bg-[#07110E] border border-[#D4B883]/18 overflow-hidden">
             <div
-              className="h-full bg-[#713B4C] transition-all"
+              className="h-full bg-[#147256] transition-all"
               style={{ width: `${Math.max(4, sidebarMetrics.collectionPct)}%` }}
             />
           </div>
-          <p className="text-[11px] text-[#A39B95] font-mono tabular-nums">
+          <p className="text-[11px] text-[#96ABA2] font-mono tabular-nums">
             {formatCurrency(sidebarMetrics.monthCollected, settings.currency)} /{' '}
             {formatCurrency(sidebarMetrics.monthScheduled, settings.currency)}
           </p>
@@ -293,7 +293,7 @@ export const AdminPortal: React.FC = () => {
   return (
     <div className="admin-portal admin-noir-bg min-h-screen flex relative overflow-x-hidden">
       {/* Desktop Sidebar */}
-      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#111113] border-r border-[#B7A18D]/15 z-30">
+      <aside className="hidden lg:flex lg:w-64 lg:flex-col lg:fixed lg:inset-y-0 bg-[#0A1612] border-r border-[#D4B883]/16 z-30">
         {renderSidebarContent()}
       </aside>
 
@@ -301,15 +301,15 @@ export const AdminPortal: React.FC = () => {
       {sidebarOpen && (
         <div className="lg:hidden fixed inset-0 z-50 flex">
           <div
-            className="fixed inset-0 bg-[#090909]/80 backdrop-blur-xs"
+            className="fixed inset-0 bg-[#07110E]/82 backdrop-blur-xs"
             onClick={() => setSidebarOpen(false)}
           />
-          <aside className="relative w-64 max-w-[82vw] bg-[#111113] border-r border-[#B7A18D]/18 flex flex-col z-10">
+          <aside className="relative w-64 max-w-[82vw] bg-[#0A1612] border-r border-[#D4B883]/20 flex flex-col z-10">
             <button
               type="button"
               aria-label="Close navigation"
               onClick={() => setSidebarOpen(false)}
-              className="absolute top-4 right-3 p-1.5 rounded-sm text-[#A39B95] hover:bg-[#171719] hover:text-white cursor-pointer"
+              className="absolute top-4 right-3 p-1.5 rounded-sm text-[#96ABA2] hover:bg-[#0F1E19] hover:text-white cursor-pointer"
             >
               <X className="w-4 h-4" />
             </button>
@@ -320,20 +320,20 @@ export const AdminPortal: React.FC = () => {
 
       {/* Main Content Area */}
       <div className="flex-1 lg:pl-64 flex flex-col min-w-0 relative z-10">
-        <header className="sticky top-0 z-20 h-16 px-4 sm:px-8 flex items-center justify-between gap-4 bg-[#090909]/92 backdrop-blur-md border-b border-[#B7A18D]/15">
+        <header className="sticky top-0 z-20 h-16 px-4 sm:px-8 flex items-center justify-between gap-4 bg-[#07110E]/92 backdrop-blur-md border-b border-[#D4B883]/16">
           <div className="flex items-center gap-3 flex-1 max-w-md">
             <button
               type="button"
               aria-label="Open admin menu"
               onClick={() => setSidebarOpen(true)}
-              className="lg:hidden p-2 rounded-sm border border-[#B7A18D]/20 bg-[#171719] text-[#F4F1EE] cursor-pointer"
+              className="lg:hidden p-2 rounded-sm border border-[#D4B883]/20 bg-[#0F1E19] text-[#F4F7F5] cursor-pointer"
             >
               <Menu className="w-4 h-4" />
             </button>
 
             {/* Live Global Search */}
             <div className="relative flex-1">
-              <Search className="w-4 h-4 text-[#87807A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#7C9289] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 ref={searchInputRef}
                 type="search"
@@ -342,16 +342,16 @@ export const AdminPortal: React.FC = () => {
                 onBlur={() => setTimeout(() => setSearchFocused(false), 180)}
                 onChange={(e) => setGlobalSearch(e.target.value)}
                 placeholder="Search appointments, guests, refs..."
-                className="w-full pl-10 pr-16 py-2 text-xs rounded-sm bg-[#171719] border border-[#B7A18D]/20 text-[#F4F1EE] placeholder:text-[#87807A] focus:border-[#B7A18D] focus:outline-none transition-colors"
+                className="w-full pl-10 pr-16 py-2 text-xs rounded-sm bg-[#0F1E19] border border-[#D4B883]/20 text-[#F4F7F5] placeholder:text-[#7C9289] focus:border-[#D4B883] focus:outline-none transition-colors"
               />
-              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-xs bg-[#090909] border border-[#B7A18D]/20 text-[10px] font-medium text-[#B7A18D] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
+              <span className="hidden sm:inline-flex items-center px-2 py-0.5 rounded-xs bg-[#07110E] border border-[#D4B883]/22 text-[10px] font-medium text-[#D4B883] absolute right-2.5 top-1/2 -translate-y-1/2 pointer-events-none">
                 Ctrl + K
               </span>
 
               {searchFocused && globalSearch.trim().length > 0 && (
-                <div className="absolute left-0 right-0 top-full mt-2 rounded-sm bg-[#171719] border border-[#B7A18D]/25 shadow-2xl p-2 z-40 space-y-1">
+                <div className="absolute left-0 right-0 top-full mt-2 rounded-sm bg-[#0F1E19] border border-[#D4B883]/28 shadow-2xl p-2 z-40 space-y-1">
                   {searchResults.apts.length === 0 && searchResults.custs.length === 0 ? (
-                    <p className="px-3 py-3 text-xs text-[#A39B95]">
+                    <p className="px-3 py-3 text-xs text-[#96ABA2]">
                       No matching bookings or guests found.
                     </p>
                   ) : (
@@ -364,20 +364,20 @@ export const AdminPortal: React.FC = () => {
                             setActiveTab('appointments');
                             setGlobalSearch('');
                           }}
-                          className="w-full text-left px-3 py-2 rounded-sm hover:bg-[#713B4C]/20 flex items-center justify-between gap-2 text-xs cursor-pointer"
+                          className="w-full text-left px-3 py-2 rounded-sm hover:bg-[#0E5A43]/30 flex items-center justify-between gap-2 text-xs cursor-pointer"
                         >
                           <div className="min-w-0">
                             <p className="font-medium text-white truncate">
                               {apt.customerName}{' '}
-                              <span className="font-mono text-[#B7A18D] text-[11px]">
+                              <span className="font-mono text-[#D4B883] text-[11px]">
                                 {apt.bookingReference}
                               </span>
                             </p>
-                            <p className="text-[#A39B95] truncate">
+                            <p className="text-[#96ABA2] truncate">
                               {formatReadableDate(apt.dateStr)} · {apt.staffName}
                             </p>
                           </div>
-                          <span className="text-[11px] text-[#C7C0BA] capitalize shrink-0">
+                          <span className="text-[11px] text-[#D2DDD7] capitalize shrink-0">
                             {apt.status.replace('_', ' ')}
                           </span>
                         </button>
@@ -390,13 +390,13 @@ export const AdminPortal: React.FC = () => {
                             setActiveTab('customers');
                             setGlobalSearch('');
                           }}
-                          className="w-full text-left px-3 py-2 rounded-sm hover:bg-[#713B4C]/20 flex items-center justify-between gap-2 text-xs cursor-pointer"
+                          className="w-full text-left px-3 py-2 rounded-sm hover:bg-[#0E5A43]/30 flex items-center justify-between gap-2 text-xs cursor-pointer"
                         >
                           <div className="min-w-0">
                             <p className="font-medium text-white truncate">{cust.fullName}</p>
-                            <p className="text-[#A39B95] truncate">{cust.phone}</p>
+                            <p className="text-[#96ABA2] truncate">{cust.phone}</p>
                           </div>
-                          <span className="text-[11px] text-[#B7A18D] shrink-0">Guest</span>
+                          <span className="text-[11px] text-[#D4B883] shrink-0">Guest</span>
                         </button>
                       ))}
                     </>
@@ -411,11 +411,11 @@ export const AdminPortal: React.FC = () => {
               type="button"
               title="Pending booking alerts"
               onClick={() => setActiveTab('appointments')}
-              className="relative p-2.5 rounded-sm bg-[#171719] border border-[#B7A18D]/20 text-[#C7C0BA] hover:text-white hover:border-[#B7A18D]/60 transition-colors cursor-pointer"
+              className="relative p-2.5 rounded-sm bg-[#0F1E19] border border-[#D4B883]/20 text-[#D2DDD7] hover:text-white hover:border-[#D4B883]/60 transition-colors cursor-pointer"
             >
               <Bell className="w-4 h-4" />
               {sidebarMetrics.pendingCount > 0 && (
-                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-xs bg-[#713B4C] border border-[#B7A18D]/40 text-white text-[10px] font-semibold flex items-center justify-center tabular-nums">
+                <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-xs bg-[#0E5A43] border border-[#D4B883]/50 text-white text-[10px] font-semibold flex items-center justify-center tabular-nums">
                   {sidebarMetrics.pendingCount}
                 </span>
               )}
@@ -424,30 +424,30 @@ export const AdminPortal: React.FC = () => {
             <button
               type="button"
               onClick={() => Promise.all([refreshCatalog(true), adminData.reload()])}
-              className="px-3.5 py-2 rounded-sm border border-[#B7A18D]/20 bg-[#171719] hover:border-[#B7A18D]/60 text-xs font-medium text-[#E5DFDA] hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2 rounded-sm border border-[#D4B883]/20 bg-[#0F1E19] hover:border-[#D4B883]/60 text-xs font-medium text-[#E2ECE7] hover:text-white inline-flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
             >
-              <RefreshCw className={`w-3.5 h-3.5 text-[#B7A18D] ${adminData.loading ? 'animate-spin' : ''}`} />
+              <RefreshCw className={`w-3.5 h-3.5 text-[#D4B883] ${adminData.loading ? 'animate-spin' : ''}`} />
               <span className="hidden sm:inline">Refresh</span>
             </button>
 
             <button
               type="button"
               onClick={() => setActiveTab('settings')}
-              className="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-sm bg-[#171719] border border-[#B7A18D]/20 hover:border-[#B7A18D]/60 transition-colors cursor-pointer"
+              className="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-sm bg-[#0F1E19] border border-[#D4B883]/20 hover:border-[#D4B883]/60 transition-colors cursor-pointer"
             >
               {user.photoURL ? (
                 <img
                   src={user.photoURL}
                   alt={displayName}
                   referrerPolicy="no-referrer"
-                  className="w-7 h-7 rounded-xs object-cover border border-[#B7A18D]/40"
+                  className="w-7 h-7 rounded-xs object-cover border border-[#D4B883]/40"
                 />
               ) : (
-                <span className="w-7 h-7 rounded-xs bg-[#713B4C] text-white text-[11px] font-semibold flex items-center justify-center">
+                <span className="w-7 h-7 rounded-xs bg-[#0E5A43] border border-[#D4B883]/35 text-white text-[11px] font-semibold flex items-center justify-center">
                   {initials}
                 </span>
               )}
-              <span className="hidden sm:inline text-xs font-medium text-[#F4F1EE] max-w-[130px] truncate">
+              <span className="hidden sm:inline text-xs font-medium text-[#F4F7F5] max-w-[130px] truncate">
                 {displayName}
               </span>
             </button>
@@ -456,16 +456,16 @@ export const AdminPortal: React.FC = () => {
 
         <main className="flex-1 p-4 sm:p-8 max-w-7xl w-full mx-auto space-y-6">
           {!isInitializedInFirestore && (
-            <div className="admin-card rounded-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-[#713B4C]/60">
+            <div className="admin-card rounded-sm p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-[#147256]/70">
               <div className="flex items-start gap-3">
-                <div className="w-9 h-9 rounded-sm bg-[#713B4C]/25 border border-[#B7A18D]/30 flex items-center justify-center shrink-0">
-                  <Database className="w-4 h-4 text-[#B7A18D]" />
+                <div className="w-9 h-9 rounded-sm bg-[#0E5A43]/35 border border-[#D4B883]/30 flex items-center justify-center shrink-0">
+                  <Database className="w-4 h-4 text-[#D4B883]" />
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-white">
                     Initialize Live Salon Database
                   </h3>
-                  <p className="text-xs text-[#C7C0BA] mt-0.5">
+                  <p className="text-xs text-[#D2DDD7] mt-0.5">
                     Publish the starter SalonFlow services, stylists, gallery, offers, and hours to your live database so guests can book online immediately.
                   </p>
                 </div>
@@ -482,7 +482,7 @@ export const AdminPortal: React.FC = () => {
           )}
 
           {(seedError || adminData.error) && (
-            <div className="p-3.5 rounded-sm bg-[#713B4C]/20 border border-[#713B4C]/60 text-xs text-[#F3D7E0]">
+            <div className="p-3.5 rounded-sm bg-[#6B2737]/25 border border-[#9E475B]/60 text-xs text-[#F6CFD7]">
               {seedError || adminData.error}
             </div>
           )}

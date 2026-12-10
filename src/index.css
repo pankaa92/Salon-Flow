@@ -4,20 +4,20 @@
   --font-serif: "Cormorant Garamond", Georgia, serif;
   --font-sans: "Manrope", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
-  --color-obsidian: #06060B;
-  --color-onyx: #0D0E17;
-  --color-midnight: #101226;
-  --color-platinum: #00E5FF;
-  --color-silver: #A78BFA;
-  --color-ivory: #F5F6FA;
-  --color-slate-muted: #777D9E;
+  --color-obsidian: #101010;
+  --color-onyx: #191919;
+  --color-midnight: #202020;
+  --color-platinum: #C6A56B;
+  --color-silver: #D8BD8B;
+  --color-ivory: #F5F0E8;
+  --color-slate-muted: #A89B8A;
 }
 
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #06060B;
-    color: #F5F6FA;
+    background-color: #101010;
+    color: #C7C1B8;
     scroll-behavior: smooth;
   }
 
@@ -27,7 +27,7 @@
   }
 
   button, a, input, select, textarea {
-    outline-color: #00E5FF;
+    outline-color: #C6A56B;
   }
 }
 
@@ -46,8 +46,8 @@
 
 .admin-portal {
   font-family: var(--font-sans);
-  background-color: #090909;
-  color: #F4F1EE;
+  background-color: #07110E;
+  color: #F4F7F5;
   color-scheme: dark;
 }
 
@@ -66,32 +66,32 @@
 .admin-portal input,
 .admin-portal select,
 .admin-portal textarea {
-  outline-color: #B7A18D;
+  outline-color: #D4B883;
 }
 
 .admin-noir-bg {
-  background-color: #090909;
+  background-color: #07110E;
 }
 
 .admin-card {
-  background-color: #171719;
-  border: 1px solid rgba(183, 161, 141, 0.16);
+  background-color: #0F1E19;
+  border: 1px solid rgba(212, 184, 131, 0.16);
 }
 
 .admin-active-nav {
-  background-color: #713B4C;
-  border: 1px solid rgba(183, 161, 141, 0.28);
+  background-color: #0E5A43;
+  border: 1px solid rgba(212, 184, 131, 0.34);
   color: #FFFFFF;
 }
 
 .admin-btn-primary {
-  background-color: #713B4C;
-  border: 1px solid rgba(183, 161, 141, 0.28);
+  background-color: #0E5A43;
+  border: 1px solid rgba(212, 184, 131, 0.34);
   color: #FFFFFF;
   transition: background-color 180ms ease, border-color 180ms ease;
 }
 
 .admin-btn-primary:hover:not(:disabled) {
-  background-color: #84465A;
-  border-color: rgba(183, 161, 141, 0.5);
+  background-color: #147256;
+  border-color: rgba(212, 184, 131, 0.58);
 }

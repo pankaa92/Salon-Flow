@@ -155,7 +155,7 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
           <h2 className="text-xl font-semibold tracking-tight text-white">
             Staff &amp; Schedules
           </h2>
-          <p className="text-xs text-[#A39B95] mt-0.5">
+          <p className="text-xs text-[#96ABA2] mt-0.5">
             Manage stylist profiles, assigned services, weekly hours, and approved holidays.
           </p>
         </div>
@@ -170,7 +170,7 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
       </div>
 
       {error && (
-        <div className="p-3.5 rounded-sm bg-[#713B4C]/20 border border-[#713B4C]/60 text-xs text-[#F3D7E0]">
+        <div className="p-3.5 rounded-sm bg-[#6B2737]/25 border border-[#9E475B]/60 text-xs text-[#F6CFD7]">
           {error}
         </div>
       )}
@@ -182,7 +182,7 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
             key={member.id}
             className="admin-card rounded-sm p-5 flex items-start gap-4"
           >
-            <div className="w-14 h-14 rounded-sm overflow-hidden bg-[#111113] border border-[#B7A18D]/20 shrink-0">
+            <div className="w-14 h-14 rounded-sm overflow-hidden bg-[#0A1612] border border-[#D4B883]/22 shrink-0">
               <SafeImage
                 src={member.profileImageUrl}
                 alt={member.fullName}
@@ -193,13 +193,13 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <h3 className="text-base font-semibold text-white">{member.fullName}</h3>
-                  <p className="text-xs font-medium text-[#B7A18D]">{member.designation}</p>
+                  <p className="text-xs font-medium text-[#D4B883]">{member.designation}</p>
                 </div>
-                <span className={`text-[11px] font-medium ${member.isActive ? 'text-[#8FB99C]' : 'text-[#87807A]'}`}>
+                <span className={`text-[11px] font-medium ${member.isActive ? 'text-[#6ED3A5]' : 'text-[#7C9289]'}`}>
                   {member.isActive ? 'Active' : 'Inactive'}
                 </span>
               </div>
-              <p className="text-xs text-[#A39B95] mt-2">
+              <p className="text-xs text-[#96ABA2] mt-2">
                 {member.serviceIds.length} services assigned ·{' '}
                 {DAYS.filter((d) => member.schedule?.[d.key]?.isWorking)
                   .map((d) => d.label)
@@ -209,14 +209,14 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
                 <button
                   type="button"
                   onClick={() => openEditStaff(member)}
-                  className="px-3 py-1.5 rounded-sm bg-[#111113] border border-[#B7A18D]/25 hover:border-[#B7A18D] text-xs font-medium text-[#E5DFDA] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-sm bg-[#0A1612] border border-[#D4B883]/25 hover:border-[#D4B883] text-xs font-medium text-[#E2ECE7] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Pencil className="w-3 h-3" /> Edit Profile &amp; Hours
                 </button>
                 <button
                   type="button"
                   onClick={() => setCalendarStaff(member)}
-                  className="px-3 py-1.5 rounded-sm bg-[#111113] border border-[#B7A18D]/25 hover:border-[#B7A18D] text-xs font-medium text-[#E5DFDA] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
+                  className="px-3 py-1.5 rounded-sm bg-[#0A1612] border border-[#D4B883]/25 hover:border-[#D4B883] text-xs font-medium text-[#E2ECE7] hover:text-white inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Calendar className="w-3 h-3" /> Calendar
                 </button>
@@ -231,12 +231,12 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
         <h3 className="text-sm font-semibold text-white">Holidays &amp; Approved Leave</h3>
         <form onSubmit={handleAddLeave} className="grid grid-cols-1 sm:grid-cols-5 gap-3 items-end">
           <div>
-            <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Stylist *</label>
+            <label className="block text-xs font-medium text-[#D2DDD7] mb-1">Stylist *</label>
             <select
               required
               value={leaveStaffId}
               onChange={(e) => setLeaveStaffId(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+              className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
             >
               <option value="">Select stylist</option>
               {staff.map((s) => (
@@ -247,33 +247,33 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
             </select>
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Start Date *</label>
+            <label className="block text-xs font-medium text-[#D2DDD7] mb-1">Start Date *</label>
             <input
               type="date"
               required
               value={leaveStart}
               onChange={(e) => setLeaveStart(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+              className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#D4CBC3] mb-1">End Date *</label>
+            <label className="block text-xs font-medium text-[#D2DDD7] mb-1">End Date *</label>
             <input
               type="date"
               required
               value={leaveEnd}
               onChange={(e) => setLeaveEnd(e.target.value)}
-              className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+              className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
             />
           </div>
           <div>
-            <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Reason</label>
+            <label className="block text-xs font-medium text-[#D2DDD7] mb-1">Reason</label>
             <input
               type="text"
               value={leaveReason}
               onChange={(e) => setLeaveReason(e.target.value)}
               placeholder="Annual leave"
-              className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+              className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
             />
           </div>
           <button
@@ -286,20 +286,20 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
         </form>
 
         {leaves.length > 0 && (
-          <div className="divide-y divide-[#B7A18D]/12 pt-2">
+          <div className="divide-y divide-[#D4B883]/12 pt-2">
             {leaves.map((lv) => (
               <div key={lv.id} className="py-2.5 flex items-center justify-between text-xs">
                 <div>
                   <span className="font-medium text-white">{lv.staffName}</span>
-                  <span className="text-[#A39B95] ml-2 tabular-nums">
+                  <span className="text-[#96ABA2] ml-2 tabular-nums">
                     {lv.startDate} to {lv.endDate}
                   </span>
-                  {lv.reason && <span className="text-[#A39B95] ml-2">· {lv.reason}</span>}
+                  {lv.reason && <span className="text-[#96ABA2] ml-2">· {lv.reason}</span>}
                 </div>
                 <button
                   type="button"
                   onClick={() => handleDeleteLeave(lv.id)}
-                  className="text-[#D98296] hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  className="text-[#E598A8] hover:underline inline-flex items-center gap-1 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" /> Remove
                 </button>
@@ -311,10 +311,10 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
 
       {/* Edit Staff Modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 bg-[#090909]/80 backdrop-blur-xs flex items-center justify-center p-4">
+        <div className="fixed inset-0 z-50 bg-[#07110E]/82 backdrop-blur-xs flex items-center justify-center p-4">
           <form
             onSubmit={handleSaveStaff}
-            className="bg-[#171719] rounded-sm border border-[#B7A18D]/25 max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl"
+            className="bg-[#0F1E19] rounded-sm border border-[#D4B883]/28 max-w-2xl w-full p-6 max-h-[90vh] overflow-y-auto space-y-4 shadow-2xl"
           >
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-white">
@@ -323,7 +323,7 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="p-1.5 rounded-sm hover:bg-white/10 text-[#A39B95] hover:text-white cursor-pointer"
+                className="p-1.5 rounded-sm hover:bg-white/10 text-[#96ABA2] hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -331,73 +331,73 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Full Name *</label>
+                <label className="block text-xs font-medium text-[#D2DDD7] mb-1">Full Name *</label>
                 <input
                   type="text"
                   required
                   value={editing.fullName || ''}
                   onChange={(e) => setEditing({ ...editing, fullName: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+                  className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Designation *</label>
+                <label className="block text-xs font-medium text-[#D2DDD7] mb-1">Designation *</label>
                 <input
                   type="text"
                   required
                   value={editing.designation || ''}
                   onChange={(e) => setEditing({ ...editing, designation: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+                  className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Experience</label>
+                <label className="block text-xs font-medium text-[#D2DDD7] mb-1">Experience</label>
                 <input
                   type="text"
                   value={editing.experience || ''}
                   onChange={(e) => setEditing({ ...editing, experience: e.target.value })}
                   placeholder="e.g., 7 years"
-                  className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+                  className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
                 />
               </div>
               <div>
-                <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Profile Image URL</label>
+                <label className="block text-xs font-medium text-[#D2DDD7] mb-1">Profile Image URL</label>
                 <input
                   type="text"
                   value={editing.profileImageUrl || ''}
                   onChange={(e) => setEditing({ ...editing, profileImageUrl: e.target.value })}
-                  className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+                  className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#D4CBC3] mb-1">
+              <label className="block text-xs font-medium text-[#D2DDD7] mb-1">
                 Specialisations (comma separated)
               </label>
               <input
                 type="text"
                 value={specialisationsInput}
                 onChange={(e) => setSpecialisationsInput(e.target.value)}
-                className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+                className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#D4CBC3] mb-1">Biography</label>
+              <label className="block text-xs font-medium text-[#D2DDD7] mb-1">Biography</label>
               <textarea
                 rows={2}
                 value={editing.biography || ''}
                 onChange={(e) => setEditing({ ...editing, biography: e.target.value })}
-                className="w-full px-3 py-2 text-xs rounded-sm border border-[#B7A18D]/20 bg-[#0E0E10] text-[#F4F1EE]"
+                className="w-full px-3 py-2 text-xs rounded-sm border border-[#D4B883]/20 bg-[#0B1713] text-[#F4F7F5]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#D4CBC3] mb-1.5">Assigned Services</label>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto border border-[#B7A18D]/20 bg-[#0E0E10] rounded-sm p-2.5">
+              <label className="block text-xs font-medium text-[#D2DDD7] mb-1.5">Assigned Services</label>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 max-h-36 overflow-y-auto border border-[#D4B883]/20 bg-[#0B1713] rounded-sm p-2.5">
                 {services.map((s) => (
-                  <label key={s.id} className="flex items-center gap-2 text-xs text-[#E5DFDA]">
+                  <label key={s.id} className="flex items-center gap-2 text-xs text-[#E2ECE7]">
                     <input
                       type="checkbox"
                       checked={(editing.serviceIds || []).includes(s.id)}
@@ -418,12 +418,12 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#D4CBC3] mb-1.5">Weekly Working Hours</label>
-              <div className="space-y-2 border border-[#B7A18D]/20 bg-[#0E0E10] rounded-sm p-3">
+              <label className="block text-xs font-medium text-[#D2DDD7] mb-1.5">Weekly Working Hours</label>
+              <div className="space-y-2 border border-[#D4B883]/20 bg-[#0B1713] rounded-sm p-3">
                 {DAYS.map(({ key, label }) => {
                   const row = editing.schedule?.[key] || DEFAULT_SCHEDULE[key];
                   return (
-                    <div key={key} className="flex items-center gap-3 text-xs text-[#E5DFDA]">
+                    <div key={key} className="flex items-center gap-3 text-xs text-[#E2ECE7]">
                       <label className="w-20 flex items-center gap-2 font-medium">
                         <input
                           type="checkbox"
@@ -453,9 +453,9 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
                             },
                           })
                         }
-                        className="px-2 py-1 rounded-sm border border-[#B7A18D]/20 bg-[#171719] text-[#F4F1EE] disabled:opacity-40"
+                        className="px-2 py-1 rounded-sm border border-[#D4B883]/20 bg-[#0F1E19] text-[#F4F7F5] disabled:opacity-40"
                       />
-                      <span className="text-[#87807A]">to</span>
+                      <span className="text-[#7C9289]">to</span>
                       <input
                         type="time"
                         disabled={!row.isWorking}
@@ -469,7 +469,7 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
                             },
                           })
                         }
-                        className="px-2 py-1 rounded-sm border border-[#B7A18D]/20 bg-[#171719] text-[#F4F1EE] disabled:opacity-40"
+                        className="px-2 py-1 rounded-sm border border-[#D4B883]/20 bg-[#0F1E19] text-[#F4F7F5] disabled:opacity-40"
                       />
                     </div>
                   );
@@ -477,7 +477,7 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs text-[#E5DFDA]">
+            <label className="flex items-center gap-2 text-xs text-[#E2ECE7]">
               <input
                 type="checkbox"
                 checked={editing.isActive ?? true}
@@ -490,7 +490,7 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
               <button
                 type="button"
                 onClick={() => setEditing(null)}
-                className="px-4 py-2 rounded-sm border border-[#B7A18D]/25 bg-[#111113] text-[#E5DFDA] text-xs font-medium cursor-pointer"
+                className="px-4 py-2 rounded-sm border border-[#D4B883]/25 bg-[#0A1612] text-[#E2ECE7] text-xs font-medium cursor-pointer"
               >
                 Cancel
               </button>
@@ -508,8 +508,8 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
 
       {/* Staff-Specific Calendar Modal */}
       {calendarStaff && (
-        <div className="fixed inset-0 z-50 bg-[#090909]/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="bg-[#171719] rounded-sm border border-[#B7A18D]/25 max-w-lg w-full p-6 max-h-[85vh] overflow-y-auto space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-[#07110E]/82 backdrop-blur-xs flex items-center justify-center p-4">
+          <div className="bg-[#0F1E19] rounded-sm border border-[#D4B883]/28 max-w-lg w-full p-6 max-h-[85vh] overflow-y-auto space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
               <h3 className="text-lg font-semibold text-white">
                 {calendarStaff.fullName} — Appointments
@@ -517,14 +517,14 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
               <button
                 type="button"
                 onClick={() => setCalendarStaff(null)}
-                className="p-1.5 rounded-sm hover:bg-white/10 text-[#A39B95] hover:text-white cursor-pointer"
+                className="p-1.5 rounded-sm hover:bg-white/10 text-[#96ABA2] hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="divide-y divide-[#B7A18D]/12">
+            <div className="divide-y divide-[#D4B883]/12">
               {appointments.filter((a) => a.staffId === calendarStaff.id).length === 0 ? (
-                <p className="py-6 text-xs text-[#A39B95]">
+                <p className="py-6 text-xs text-[#96ABA2]">
                   No appointments scheduled for this stylist yet.
                 </p>
               ) : (
@@ -535,14 +535,14 @@ export const StaffTab: React.FC<StaffTabProps> = ({ leaves, appointments, onRelo
                       <div>
                         <p className="font-medium text-white">
                           {apt.customerName}{' '}
-                          <span className="font-mono text-[#B7A18D]">({apt.bookingReference})</span>
+                          <span className="font-mono text-[#D4B883]">({apt.bookingReference})</span>
                         </p>
-                        <p className="text-[#A39B95]">
+                        <p className="text-[#96ABA2]">
                           {formatReadableDate(apt.dateStr)} ·{' '}
                           {formatMinutesToTime(apt.startMinutes)}
                         </p>
                       </div>
-                      <span className="capitalize font-medium text-[#D4CBC3]">{apt.status}</span>
+                      <span className="capitalize font-medium text-[#D2DDD7]">{apt.status}</span>
                     </div>
                   ))
               )}

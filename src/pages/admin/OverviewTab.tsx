@@ -44,7 +44,7 @@ interface OverviewTabProps {
   onOpenWalkIn: () => void;
 }
 
-const DONUT_COLORS = ['#B7A18D', '#713B4C', '#8C7A6B', '#4B2834', '#525054'];
+const DONUT_COLORS = ['#D4B883', '#147256', '#7BA895', '#0E5A43', '#466157'];
 
 function SparklineWave({
   values,
@@ -80,7 +80,7 @@ function SparklineWave({
     >
       <defs>
         <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stopColor={stroke} stopOpacity="0.26" />
+          <stop offset="0%" stopColor={stroke} stopOpacity="0.28" />
           <stop offset="100%" stopColor={stroke} stopOpacity="0" />
         </linearGradient>
       </defs>
@@ -231,21 +231,21 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
   return (
     <div className="space-y-6">
       {/* Editorial Greeting Header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1 pb-2 border-b border-[#B7A18D]/15">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pt-1 pb-2 border-b border-[#D4B883]/18">
         <div>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-[#B7A18D] mb-1">
-            Studio Overview
+          <p className="text-[11px] uppercase tracking-[0.2em] text-[#D4B883] mb-1">
+            Concierge Overview
           </p>
           <h1 className="font-serif text-3xl sm:text-4xl font-normal tracking-tight text-white">
             {greeting}, {firstName}
           </h1>
-          <p className="text-xs sm:text-sm text-[#A39B95] mt-1">
+          <p className="text-xs sm:text-sm text-[#96ABA2] mt-1">
             Bookings, revenue pacing, and guest activity across {settings.salonName}.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
-          <div className="inline-flex items-center gap-1 p-1 rounded-sm bg-[#111113] border border-[#B7A18D]/18">
+          <div className="inline-flex items-center gap-1 p-1 rounded-sm bg-[#0A1612] border border-[#D4B883]/20">
             {(
               [
                 { id: 'month', label: 'This Month' },
@@ -259,8 +259,8 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                 onClick={() => setPeriod(opt.id)}
                 className={`px-3 py-1.5 rounded-xs text-xs font-medium transition-colors cursor-pointer whitespace-nowrap ${
                   period === opt.id
-                    ? 'bg-[#713B4C] text-white'
-                    : 'text-[#A39B95] hover:text-white'
+                    ? 'bg-[#0E5A43] text-white border border-[#D4B883]/30'
+                    : 'text-[#96ABA2] hover:text-white'
                 }`}
               >
                 {opt.label}
@@ -279,97 +279,97 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         </div>
       </div>
 
-      {/* 4 Unified Charcoal KPI Cards */}
+      {/* 4 Unified Royal Emerald KPI Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <div className="admin-card rounded-sm p-5 flex flex-col justify-between">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-sm bg-[#713B4C]/25 border border-[#B7A18D]/25 flex items-center justify-center shrink-0">
-              <CreditCard className="w-4 h-4 text-[#B7A18D]" />
+            <div className="w-10 h-10 rounded-sm bg-[#0E5A43]/35 border border-[#D4B883]/30 flex items-center justify-center shrink-0">
+              <CreditCard className="w-4 h-4 text-[#D4B883]" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[#A39B95]">
+              <p className="text-xs font-medium text-[#96ABA2]">
                 {period === 'today' ? "Today's Collected" : period === 'month' ? 'Monthly Collected' : 'Total Collected'}
               </p>
               <p className="mt-1 text-2xl font-semibold text-white tabular-nums tracking-tight font-mono">
                 {formatCurrency(metrics.scopedCollected, settings.currency)}
               </p>
-              <p className="mt-1 text-[11px] font-medium text-[#B7A18D] tabular-nums">
+              <p className="mt-1 text-[11px] font-medium text-[#D4B883] tabular-nums">
                 Today: {formatCurrency(metrics.todaysRevenue, settings.currency)}
               </p>
             </div>
           </div>
           <SparklineWave
             id="sparkCollected"
-            stroke="#B7A18D"
+            stroke="#D4B883"
             values={chartData.map((d) => d.collected)}
           />
         </div>
 
         <div className="admin-card rounded-sm p-5 flex flex-col justify-between">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-sm bg-[#111113] border border-[#B7A18D]/25 flex items-center justify-center shrink-0">
-              <Calendar className="w-4 h-4 text-[#B7A18D]" />
+            <div className="w-10 h-10 rounded-sm bg-[#0A1612] border border-[#D4B883]/25 flex items-center justify-center shrink-0">
+              <Calendar className="w-4 h-4 text-[#D4B883]" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[#A39B95]">
+              <p className="text-xs font-medium text-[#96ABA2]">
                 {period === 'today' ? "Today's Bookings" : 'Scheduled Bookings'}
               </p>
               <p className="mt-1 text-2xl font-semibold text-white tabular-nums tracking-tight font-mono">
                 {metrics.scopedCount}
               </p>
-              <p className="mt-1 text-[11px] font-medium text-[#C7C0BA] tabular-nums">
+              <p className="mt-1 text-[11px] font-medium text-[#D2DDD7] tabular-nums">
                 {metrics.pendingCount} pending · {metrics.upcomingCount} upcoming
               </p>
             </div>
           </div>
           <SparklineWave
             id="sparkBookings"
-            stroke="#9E556B"
+            stroke="#228B6B"
             values={chartData.map((d) => d.bookings)}
           />
         </div>
 
         <div className="admin-card rounded-sm p-5 flex flex-col justify-between">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-sm bg-[#111113] border border-[#B7A18D]/25 flex items-center justify-center shrink-0">
-              <CheckCircle2 className="w-4 h-4 text-[#B7A18D]" />
+            <div className="w-10 h-10 rounded-sm bg-[#0A1612] border border-[#D4B883]/25 flex items-center justify-center shrink-0">
+              <CheckCircle2 className="w-4 h-4 text-[#6ED3A5]" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[#A39B95]">Completed / Cancelled</p>
+              <p className="text-xs font-medium text-[#96ABA2]">Completed / Cancelled</p>
               <p className="mt-1 text-2xl font-semibold text-white tabular-nums tracking-tight font-mono">
                 {metrics.completedCount}{' '}
-                <span className="text-base font-normal text-[#A39B95]">/ {metrics.cancelledCount}</span>
+                <span className="text-base font-normal text-[#96ABA2]">/ {metrics.cancelledCount}</span>
               </p>
-              <p className="mt-1 text-[11px] font-medium text-[#D98296] tabular-nums">
+              <p className="mt-1 text-[11px] font-medium text-[#6ED3A5] tabular-nums">
                 {metrics.completionRate}% fulfillment rate
               </p>
             </div>
           </div>
           <SparklineWave
             id="sparkFulfillment"
-            stroke="#713B4C"
+            stroke="#6ED3A5"
             values={chartData.map((d) => Math.max(0, d.scheduled - d.collected + d.bookings * 500))}
           />
         </div>
 
         <div className="admin-card rounded-sm p-5 flex flex-col justify-between">
           <div className="flex items-start gap-3.5">
-            <div className="w-10 h-10 rounded-sm bg-[#111113] border border-[#B7A18D]/25 flex items-center justify-center shrink-0">
-              <Users className="w-4 h-4 text-[#B7A18D]" />
+            <div className="w-10 h-10 rounded-sm bg-[#0A1612] border border-[#D4B883]/25 flex items-center justify-center shrink-0">
+              <Users className="w-4 h-4 text-[#D4B883]" />
             </div>
             <div className="min-w-0">
-              <p className="text-xs font-medium text-[#A39B95]">Total Clients</p>
+              <p className="text-xs font-medium text-[#96ABA2]">Total Clients</p>
               <p className="mt-1 text-2xl font-semibold text-white tabular-nums tracking-tight font-mono">
                 {metrics.totalCustomers}
               </p>
-              <p className="mt-1 text-[11px] font-medium text-[#B7A18D] tabular-nums">
+              <p className="mt-1 text-[11px] font-medium text-[#D4B883] tabular-nums">
                 {metrics.newCustomers} active this month
               </p>
             </div>
           </div>
           <SparklineWave
             id="sparkClients"
-            stroke="#B7A18D"
+            stroke="#D4B883"
             values={chartData.map((d) => d.scheduled)}
           />
         </div>
@@ -380,21 +380,21 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <div className="lg:col-span-7 admin-card rounded-sm p-6">
           <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-sm bg-[#111113] border border-[#B7A18D]/20 flex items-center justify-center">
-                <BarChart3 className="w-4 h-4 text-[#B7A18D]" />
+              <div className="w-8 h-8 rounded-sm bg-[#0A1612] border border-[#D4B883]/22 flex items-center justify-center">
+                <BarChart3 className="w-4 h-4 text-[#D4B883]" />
               </div>
               <div>
                 <h2 className="text-sm font-semibold text-white">Collected vs Scheduled Revenue</h2>
-                <p className="text-[11px] text-[#87807A]">7-day studio revenue flow ({settings.currency})</p>
+                <p className="text-[11px] text-[#7C9289]">7-day studio revenue flow ({settings.currency})</p>
               </div>
             </div>
             <div className="flex items-center gap-4 text-xs">
-              <span className="inline-flex items-center gap-1.5 text-[#D4CBC3]">
-                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#B7A18D]" />
+              <span className="inline-flex items-center gap-1.5 text-[#D2DDD7]">
+                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#D4B883]" />
                 Collected
               </span>
-              <span className="inline-flex items-center gap-1.5 text-[#D4CBC3]">
-                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#713B4C]" />
+              <span className="inline-flex items-center gap-1.5 text-[#D2DDD7]">
+                <span className="w-2.5 h-2.5 rounded-[2px] bg-[#147256]" />
                 Scheduled
               </span>
             </div>
@@ -403,21 +403,21 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
           <div className="h-64 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={chartData} barGap={4}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(183, 161, 141, 0.12)" vertical={false} />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#87807A' }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fontSize: 11, fill: '#87807A' }} axisLine={false} tickLine={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(212, 184, 131, 0.12)" vertical={false} />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#96ABA2' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 11, fill: '#96ABA2' }} axisLine={false} tickLine={false} />
                 <Tooltip
-                  cursor={{ fill: 'rgba(183, 161, 141, 0.06)' }}
+                  cursor={{ fill: 'rgba(212, 184, 131, 0.06)' }}
                   contentStyle={{
-                    backgroundColor: '#111113',
-                    border: '1px solid rgba(183, 161, 141, 0.28)',
+                    backgroundColor: '#0A1612',
+                    border: '1px solid rgba(212, 184, 131, 0.30)',
                     borderRadius: '2px',
-                    color: '#F4F1EE',
+                    color: '#F4F7F5',
                     fontSize: '12px',
                   }}
                 />
-                <Bar dataKey="collected" name={`Collected (${settings.currency})`} fill="#B7A18D" radius={[2, 2, 0, 0]} maxBarSize={22} />
-                <Bar dataKey="scheduled" name={`Scheduled (${settings.currency})`} fill="#713B4C" radius={[2, 2, 0, 0]} maxBarSize={22} />
+                <Bar dataKey="collected" name={`Collected (${settings.currency})`} fill="#D4B883" radius={[2, 2, 0, 0]} maxBarSize={22} />
+                <Bar dataKey="scheduled" name={`Scheduled (${settings.currency})`} fill="#147256" radius={[2, 2, 0, 0]} maxBarSize={22} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -427,18 +427,18 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         <div className="lg:col-span-5 admin-card rounded-sm p-6 flex flex-col justify-between">
           <div className="flex items-center justify-between gap-2 mb-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-sm bg-[#111113] border border-[#B7A18D]/20 flex items-center justify-center">
-                <PieChartIcon className="w-4 h-4 text-[#B7A18D]" />
+              <div className="w-8 h-8 rounded-sm bg-[#0A1612] border border-[#D4B883]/22 flex items-center justify-center">
+                <PieChartIcon className="w-4 h-4 text-[#D4B883]" />
               </div>
               <div>
                 <h2 className="text-sm font-semibold text-white">Bookings by Category</h2>
-                <p className="text-[11px] text-[#87807A]">Service value distribution</p>
+                <p className="text-[11px] text-[#7C9289]">Service value distribution</p>
               </div>
             </div>
           </div>
 
           {categoryBreakdown.items.length === 0 ? (
-            <div className="flex-1 flex items-center justify-center py-12 text-xs text-[#A39B95] text-center">
+            <div className="flex-1 flex items-center justify-center py-12 text-xs text-[#96ABA2] text-center">
               Service breakdown will appear automatically as appointments are booked.
             </div>
           ) : (
@@ -461,10 +461,10 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                     </Pie>
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#111113',
-                        border: '1px solid rgba(183, 161, 141, 0.28)',
+                        backgroundColor: '#0A1612',
+                        border: '1px solid rgba(212, 184, 131, 0.30)',
                         borderRadius: '2px',
-                        color: '#F4F1EE',
+                        color: '#F4F7F5',
                         fontSize: '12px',
                       }}
                     />
@@ -474,14 +474,14 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                   <span className="text-base font-semibold text-white font-mono tabular-nums">
                     {formatCurrency(categoryBreakdown.grandTotal, settings.currency)}
                   </span>
-                  <span className="text-[10px] text-[#87807A]">Booked Value</span>
+                  <span className="text-[10px] text-[#96ABA2]">Booked Value</span>
                 </div>
               </div>
 
               <div className="sm:col-span-6 space-y-2.5">
                 {categoryBreakdown.items.map((item) => (
                   <div key={item.name} className="flex items-center justify-between gap-2 text-xs">
-                    <span className="flex items-center gap-2 min-w-0 text-[#D4CBC3]">
+                    <span className="flex items-center gap-2 min-w-0 text-[#D2DDD7]">
                       <span
                         className="w-2.5 h-2.5 rounded-[2px] shrink-0"
                         style={{ backgroundColor: item.color }}
@@ -503,12 +503,12 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-5">
         {/* Salon Insights */}
         <div className="admin-card rounded-sm p-6 flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#B7A18D]/12">
-            <h2 className="text-sm font-semibold text-white">Atelier Insights</h2>
+          <div className="flex items-center justify-between pb-3 border-b border-[#D4B883]/14">
+            <h2 className="text-sm font-semibold text-white">Hospitality Insights</h2>
             <button
               type="button"
               onClick={() => onNavigateTab('reports')}
-              className="text-xs font-medium text-[#B7A18D] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-medium text-[#D4B883] hover:text-white inline-flex items-center gap-1 cursor-pointer"
             >
               View All <ArrowRight className="w-3 h-3" />
             </button>
@@ -516,28 +516,28 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
 
           <div className="space-y-3.5">
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-sm bg-[#111113] border border-[#B7A18D]/20 flex items-center justify-center shrink-0">
-                <TrendingUp className="w-3.5 h-3.5 text-[#B7A18D]" />
+              <div className="w-8 h-8 rounded-sm bg-[#0A1612] border border-[#D4B883]/22 flex items-center justify-center shrink-0">
+                <TrendingUp className="w-3.5 h-3.5 text-[#D4B883]" />
               </div>
               <div className="min-w-0 text-xs">
                 <p className="font-medium text-white tabular-nums">
                   Collection rate is {metrics.collectionRate}% this period
                 </p>
-                <p className="text-[#A39B95] mt-0.5 tabular-nums">
+                <p className="text-[#96ABA2] mt-0.5 tabular-nums">
                   {formatCurrency(metrics.netPaymentsTotal, settings.currency)} net payments recorded in ledger
                 </p>
               </div>
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-sm bg-[#713B4C]/20 border border-[#713B4C]/45 flex items-center justify-center shrink-0">
-                <AlertTriangle className="w-3.5 h-3.5 text-[#D98296]" />
+              <div className="w-8 h-8 rounded-sm bg-[#8A6728]/25 border border-[#D4B883]/45 flex items-center justify-center shrink-0">
+                <AlertTriangle className="w-3.5 h-3.5 text-[#E6CFA3]" />
               </div>
               <div className="min-w-0 text-xs">
                 <p className="font-medium text-white tabular-nums">
                   {metrics.pendingCount} pending confirmation{metrics.pendingCount === 1 ? '' : 's'}
                 </p>
-                <p className="text-[#A39B95] mt-0.5">
+                <p className="text-[#96ABA2] mt-0.5">
                   {metrics.pendingCount > 0
                     ? 'Review pending requests in Appointments to lock stylist slots.'
                     : 'All incoming bookings have been confirmed.'}
@@ -546,14 +546,14 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             </div>
 
             <div className="flex items-start gap-3">
-              <div className="w-8 h-8 rounded-sm bg-[#111113] border border-[#B7A18D]/20 flex items-center justify-center shrink-0">
-                <Info className="w-3.5 h-3.5 text-[#B7A18D]" />
+              <div className="w-8 h-8 rounded-sm bg-[#0A1612] border border-[#D4B883]/22 flex items-center justify-center shrink-0">
+                <Info className="w-3.5 h-3.5 text-[#6ED3A5]" />
               </div>
               <div className="min-w-0 text-xs">
                 <p className="font-medium text-white truncate">
                   {topService ? `Top category: ${topService.name}` : 'Catalog ready for bookings'}
                 </p>
-                <p className="text-[#A39B95] mt-0.5 tabular-nums">
+                <p className="text-[#96ABA2] mt-0.5 tabular-nums">
                   {topService
                     ? `${topService.count} bookings (${topService.pct}% of service revenue)`
                     : 'Popular services will highlight automatically.'}
@@ -565,19 +565,19 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
 
         {/* Upcoming Appointments Queue */}
         <div className="admin-card rounded-sm p-6 flex flex-col justify-between space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-[#B7A18D]/12">
+          <div className="flex items-center justify-between pb-3 border-b border-[#D4B883]/14">
             <h2 className="text-sm font-semibold text-white">Upcoming Appointments</h2>
             <button
               type="button"
               onClick={() => onNavigateTab('appointments')}
-              className="text-xs font-medium text-[#B7A18D] hover:text-white inline-flex items-center gap-1 cursor-pointer"
+              className="text-xs font-medium text-[#D4B883] hover:text-white inline-flex items-center gap-1 cursor-pointer"
             >
               View All <ArrowRight className="w-3 h-3" />
             </button>
           </div>
 
           {metrics.upcomingList.length === 0 ? (
-            <div className="py-8 text-center text-xs text-[#A39B95]">
+            <div className="py-8 text-center text-xs text-[#96ABA2]">
               No upcoming appointments scheduled yet.
             </div>
           ) : (
@@ -588,8 +588,8 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                     <div
                       className={`w-8 h-8 rounded-sm border flex items-center justify-center font-semibold text-[11px] shrink-0 ${
                         idx % 2 === 0
-                          ? 'bg-[#713B4C]/25 text-[#F4F1EE] border-[#713B4C]/55'
-                          : 'bg-[#111113] text-[#B7A18D] border-[#B7A18D]/25'
+                          ? 'bg-[#0E5A43]/35 text-[#F4F7F5] border-[#147256]'
+                          : 'bg-[#0A1612] text-[#D4B883] border-[#D4B883]/30'
                       }`}
                     >
                       {apt.customerName
@@ -601,7 +601,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                     </div>
                     <div className="min-w-0">
                       <p className="font-medium text-white truncate">{apt.customerName}</p>
-                      <p className="text-[#A39B95] truncate tabular-nums">
+                      <p className="text-[#96ABA2] truncate tabular-nums">
                         {formatReadableDate(apt.dateStr)} · {formatMinutesToTime(apt.startMinutes)}
                       </p>
                     </div>
@@ -610,7 +610,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
                     <p className="font-mono font-semibold text-white tabular-nums">
                       {formatCurrency(apt.totalAmount, settings.currency)}
                     </p>
-                    <p className="text-[11px] text-[#B7A18D] capitalize">
+                    <p className="text-[11px] text-[#D4B883] capitalize">
                       {apt.status.replace('_', ' ')}
                     </p>
                   </div>
@@ -621,9 +621,9 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
         </div>
 
         {/* Settlement Pipeline Target Card */}
-        <div className="admin-card rounded-sm p-6 border-[#713B4C]/45 flex flex-col justify-between space-y-5">
+        <div className="admin-card rounded-sm p-6 border-[#147256]/60 flex flex-col justify-between space-y-5">
           <div className="space-y-2">
-            <div className="flex items-center gap-2 text-[#B7A18D]">
+            <div className="flex items-center gap-2 text-[#D4B883]">
               <Target className="w-4 h-4" />
               <h2 className="text-sm font-semibold text-white">Settlement Pipeline</h2>
             </div>
@@ -632,7 +632,7 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
             </p>
             <p className="text-sm font-mono font-semibold text-white tabular-nums">
               {formatCurrency(metrics.scopedCollected, settings.currency)}{' '}
-              <span className="text-[#A39B95] font-normal">
+              <span className="text-[#96ABA2] font-normal">
                 / {formatCurrency(metrics.scopedScheduled, settings.currency)}
               </span>
             </p>
@@ -640,29 +640,29 @@ export const OverviewTab: React.FC<OverviewTabProps> = ({
 
           <div className="space-y-3">
             <div className="flex items-center gap-3">
-              <div className="flex-1 h-2 bg-[#090909] border border-[#B7A18D]/15 overflow-hidden">
+              <div className="flex-1 h-2 bg-[#07110E] border border-[#D4B883]/18 overflow-hidden">
                 <div
-                  className="h-full bg-[#713B4C] transition-all"
+                  className="h-full bg-[#147256] transition-all"
                   style={{ width: `${Math.max(4, metrics.collectionRate)}%` }}
                 />
               </div>
-              <span className="text-xs font-mono font-semibold text-[#B7A18D] tabular-nums">
+              <span className="text-xs font-mono font-semibold text-[#D4B883] tabular-nums">
                 {metrics.collectionRate}%
               </span>
             </div>
 
-            <div className="flex items-center justify-between pt-2 border-t border-[#B7A18D]/12">
+            <div className="flex items-center justify-between pt-2 border-t border-[#D4B883]/14">
               <button
                 type="button"
                 onClick={() => onNavigateTab('payments')}
-                className="text-xs font-medium text-[#B7A18D] hover:text-white transition-colors cursor-pointer"
+                className="text-xs font-medium text-[#D4B883] hover:text-white transition-colors cursor-pointer"
               >
                 Open Payments Ledger
               </button>
               <button
                 type="button"
                 onClick={onOpenWalkIn}
-                className="px-3 py-1.5 rounded-sm bg-[#111113] border border-[#B7A18D]/25 hover:border-[#B7A18D] text-[#F4F1EE] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+                className="px-3 py-1.5 rounded-sm bg-[#0A1612] border border-[#D4B883]/28 hover:border-[#D4B883] text-[#F4F7F5] text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
               >
                 + Walk-In
               </button>
